@@ -1,0 +1,228 @@
+/* Full-screen camera mode: edge-to-edge live view with light, transparent glass controls. */
+.camera-fullscreen-toggle {
+  position: absolute;
+  z-index: 15;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .56);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(26, 25, 33, .22);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .18);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.camera-fullscreen-toggle svg { width: 17px; height: 17px; flex: none; }
+.camera-fullscreen-toggle:hover {
+  background: rgba(255, 255, 255, .24);
+  border-color: rgba(255, 255, 255, .82);
+  transform: translateY(-1px);
+}
+.camera-fullscreen-toggle:focus-visible { outline: 3px solid #ff70aa; outline-offset: 3px; }
+
+body.camera-fullscreen-active { overflow: hidden !important; }
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #aiCanvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-dim {
+  background: transparent !important;
+  opacity: 1 !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-info {
+  top: 20px !important;
+  left: 20px !important;
+  right: auto !important;
+  z-index: 15 !important;
+  max-width: calc(100vw - 210px);
+  border: 1px solid rgba(255, 255, 255, .48) !important;
+  background: rgba(26, 25, 33, .22) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .10) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraStatus {
+  color: #fff !important;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .camera-fullscreen-toggle {
+  top: 20px;
+  right: 20px;
+  z-index: 16;
+  background: rgba(255, 255, 255, .16);
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-footer {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 14 !important;
+  padding: clamp(20px, 3.2vw, 48px) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(0deg, rgba(8, 10, 18, .42) 0%, rgba(8, 10, 18, .13) 48%, transparent 100%) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-kicker,
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-footer strong,
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-footer small,
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .start-session-note {
+  color: #fff !important;
+  text-shadow: 0 1px 7px rgba(0, 0, 0, .42) !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-footer strong {
+  font-size: clamp(16px, 1.35vw, 22px) !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-controls.start-controls {
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .start-session-note {
+  max-width: 230px !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder.stage-placeholder {
+  background: rgba(255, 255, 255, .10) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%);
+  backdrop-filter: blur(8px) saturate(112%);
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder.stage-placeholder::before,
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder.stage-placeholder::after {
+  opacity: .14 !important;
+  mix-blend-mode: normal !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder.stage-placeholder strong,
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder.stage-placeholder small {
+  color: #fff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .42) !important;
+}
+body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent #cameraPlaceholder .camera-emoji {
+  background: rgba(255, 255, 255, .18) !important;
+  border-color: rgba(255, 255, 255, .50) !important;
+}
+body.camera-fullscreen-active .kiosk-exit { display: none !important; }
+
+@media (max-width: 700px) {
+  .camera-fullscreen-toggle { top: 12px; right: 12px; min-height: 40px; padding: 9px 11px; }
+  body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-info { top: 12px !important; left: 12px !important; max-width: calc(100vw - 165px); padding: 8px 10px !important; }
+  body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .camera-fullscreen-toggle { top: 12px; right: 12px; }
+  body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-footer { align-items: stretch !important; flex-direction: column !important; gap: 12px !important; padding: 20px 16px max(20px, env(safe-area-inset-bottom)) !important; }
+  body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .stage-controls.start-controls { width: 100% !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+  body.camera-fullscreen-active .camera-stage.camera-fullscreen-transparent .start-session-note { max-width: 150px !important; text-align: right !important; }
+}
+@media (max-width: 410px) {
+  .camera-fullscreen-label { display: none; }
+  .camera-fullscreen-toggle { width: 42px; padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camera-fullscreen-toggle { transition: none !important; }
+}
+
+
+/* SnapBloom — transparent live-view footer. The video should remain visible
+   behind the status copy and capture controls instead of a solid white panel. */
+.editor-frame > .camera-stage .stage-footer,
+.editor-frame.has-open-panel > .camera-stage .stage-footer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #fff !important;
+}
+.editor-frame > .camera-stage .stage-footer .stage-kicker,
+.editor-frame > .camera-stage .stage-footer strong,
+.editor-frame > .camera-stage .stage-footer small,
+.editor-frame > .camera-stage .stage-footer .start-session-note,
+.editor-frame.has-open-panel > .camera-stage .stage-footer .stage-kicker,
+.editor-frame.has-open-panel > .camera-stage .stage-footer strong,
+.editor-frame.has-open-panel > .camera-stage .stage-footer small,
+.editor-frame.has-open-panel > .camera-stage .stage-footer .start-session-note {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(8, 10, 18, .95), 0 0 8px rgba(8, 10, 18, .55) !important;
+}
+
+
+/* Definitive fix for the live-view controls: the camera feed must show through. */
+
+/* Final camera footer fix: transparent live view in both idle and active capture states.
+   The ID in :has() intentionally outranks earlier idle-state styles. */
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer,
+body .editor-frame.has-open-panel > .camera-stage:has(#cameraPlaceholder) .stage-footer,
+body .editor-frame > .camera-stage .stage-footer,
+body .editor-frame.has-open-panel > .camera-stage .stage-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #fff !important;
+}
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer::before,
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer::after,
+body .editor-frame > .camera-stage .stage-footer::before,
+body .editor-frame > .camera-stage .stage-footer::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+body .editor-frame > .camera-stage .stage-footer .stage-kicker,
+body .editor-frame > .camera-stage .stage-footer strong,
+body .editor-frame > .camera-stage .stage-footer small,
+body .editor-frame > .camera-stage .stage-footer .start-session-note {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.72), 0 0 10px rgba(0,0,0,.44) !important;
+}
+body .editor-frame > .camera-stage .stage-dim,
+body .editor-frame.has-open-panel > .camera-stage .stage-dim {
+  background: transparent !important;
+}

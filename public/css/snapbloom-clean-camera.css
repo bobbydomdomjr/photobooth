@@ -1,0 +1,234 @@
+/* SnapBloom — clean, interactive camera idle state.
+   Append this file AFTER photobooth-enterprise.css.
+   The animated treatment is restricted to #cameraPlaceholder, so live video stays clear. */
+
+:root {
+  --sb-event-accent: var(--accent, #ff4f91);
+  --sb-idle-ink: #f8fbff;
+  --sb-idle-muted: #d6e0ef;
+}
+
+/* Quiet, premium stage surface: no static/noise, no hard bands. */
+.camera-stage:has(#cameraPlaceholder:not([hidden])) {
+  background: #101e32 !important;
+  border-color: color-mix(in srgb, var(--sb-event-accent) 28%, rgba(255,255,255,.22)) !important;
+  box-shadow:
+    0 16px 42px rgba(14, 27, 48, .16),
+    0 0 0 1px color-mix(in srgb, var(--sb-event-accent) 9%, transparent) !important;
+}
+
+#cameraPlaceholder.stage-placeholder {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(45, 72, 111, .42), transparent 62%),
+    linear-gradient(135deg, #172941 0%, #122239 52%, #0b1526 100%) !important;
+  transition: background .35s ease, filter .35s ease !important;
+}
+
+/* Slow-moving, soft light blooms in the active event colour. */
+#cameraPlaceholder.stage-placeholder::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -28% !important;
+  z-index: 0 !important;
+  border-radius: 45% !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse at 18% 37%, color-mix(in srgb, var(--sb-event-accent) 37%, transparent) 0%, transparent 43%),
+    radial-gradient(ellipse at 79% 27%, rgba(206, 226, 255, .17) 0%, transparent 44%),
+    radial-gradient(ellipse at 67% 82%, color-mix(in srgb, var(--sb-event-accent) 21%, transparent) 0%, transparent 45%),
+    radial-gradient(ellipse at 37% 72%, rgba(255,255,255,.09) 0%, transparent 46%) !important;
+  filter: blur(34px) saturate(115%) !important;
+  opacity: .7 !important;
+  mix-blend-mode: screen !important;
+  transform: translate3d(-2%, 0, 0) scale(1) !important;
+  will-change: transform, opacity !important;
+  animation: sb-camera-ambient-drift 22s ease-in-out infinite alternate !important;
+}
+
+/* One restrained pearl highlight glides across the stage; no TV static or scan lines. */
+#cameraPlaceholder.stage-placeholder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -8% -24% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(112deg,
+    transparent 24%,
+    rgba(255,255,255,.015) 37%,
+    rgba(255,255,255,.10) 45%,
+    rgba(255,255,255,.035) 50%,
+    transparent 63%) !important;
+  background-size: 220% 100% !important;
+  background-position: 130% 0 !important;
+  opacity: .42 !important;
+  mix-blend-mode: screen !important;
+  will-change: background-position, opacity !important;
+  animation: sb-camera-glass-sweep 12s ease-in-out infinite !important;
+}
+
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(380px, 88%) !important;
+  max-width: calc(100% - 24px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+}
+
+#cameraPlaceholder .camera-emoji {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 68px !important;
+  height: 68px !important;
+  margin: 0 auto 18px !important;
+  border: 1px solid rgba(255,255,255,.43) !important;
+  border-radius: 21px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.075)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.54),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    0 14px 34px rgba(0,0,0,.2),
+    0 0 22px color-mix(in srgb, var(--sb-event-accent) 17%, transparent) !important;
+  transform: translateY(0) scale(1) !important;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease !important;
+}
+
+#cameraPlaceholder.stage-placeholder strong {
+  display: block;
+  color: var(--sb-idle-ink) !important;
+  font-size: clamp(18px, 2vw, 24px) !important;
+  font-weight: 780 !important;
+  letter-spacing: -.35px !important;
+  line-height: 1.2 !important;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0,0,0,.22) !important;
+}
+
+#cameraPlaceholder.stage-placeholder small {
+  display: block;
+  max-width: 310px !important;
+  margin: 9px auto 0 !important;
+  color: var(--sb-idle-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  text-wrap: balance;
+}
+
+/* Hover and keyboard interaction gently wakes the stage without shifting its layout. */
+.camera-stage:has(#cameraPlaceholder:not([hidden])):hover #cameraPlaceholder .camera-emoji,
+.camera-stage:has(#cameraPlaceholder:not([hidden])):focus-within #cameraPlaceholder .camera-emoji {
+  transform: translateY(-3px) scale(1.035) !important;
+  border-color: color-mix(in srgb, var(--sb-event-accent) 48%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.66),
+    0 17px 40px rgba(0,0,0,.23),
+    0 0 32px color-mix(in srgb, var(--sb-event-accent) 30%, transparent) !important;
+}
+
+.camera-stage:has(#cameraPlaceholder:not([hidden])):hover #cameraPlaceholder.stage-placeholder::before,
+.camera-stage:has(#cameraPlaceholder:not([hidden])):focus-within #cameraPlaceholder.stage-placeholder::before {
+  opacity: .9 !important;
+  animation-duration: 14s !important;
+}
+
+/* Event-themed Start button: clear affordance, soft glass edge, visible light sweep. */
+.start-session-btn,
+#primaryStartButton {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--sb-event-accent) 70%, white) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--sb-event-accent) 78%, white) 0%,
+    var(--sb-event-accent) 54%,
+    color-mix(in srgb, var(--sb-event-accent) 83%, black) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    0 9px 25px color-mix(in srgb, var(--sb-event-accent) 28%, transparent) !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease !important;
+}
+
+.start-session-btn::after,
+#primaryStartButton::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 2 !important;
+  top: -40% !important;
+  bottom: -40% !important;
+  left: -75% !important;
+  width: 42% !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transform: skewX(-20deg) !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.08) 22%, rgba(255,255,255,.56) 50%, rgba(255,255,255,.12) 75%, transparent) !important;
+}
+
+.start-session-btn:hover:not(:disabled),
+#primaryStartButton:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.035) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    0 14px 32px color-mix(in srgb, var(--sb-event-accent) 36%, transparent) !important;
+}
+
+.start-session-btn:hover:not(:disabled)::after,
+#primaryStartButton:hover:not(:disabled)::after,
+.start-session-btn:focus-visible::after,
+#primaryStartButton:focus-visible::after {
+  opacity: .9 !important;
+  animation: sb-start-button-sheen 850ms cubic-bezier(.2,.7,.25,1) both !important;
+}
+
+.start-session-btn:active:not(:disabled),
+#primaryStartButton:active:not(:disabled) {
+  transform: translateY(0) scale(.985) !important;
+}
+
+.start-session-btn:disabled,
+#primaryStartButton:disabled { cursor: wait !important; opacity: .66 !important; }
+
+@keyframes sb-camera-ambient-drift {
+  0% { transform: translate3d(-3%, -1.5%, 0) rotate(-2deg) scale(.99); opacity: .62; }
+  48% { transform: translate3d(2%, 1.2%, 0) rotate(1.5deg) scale(1.045); opacity: .82; }
+  100% { transform: translate3d(-.8%, 2%, 0) rotate(-1deg) scale(1.025); opacity: .72; }
+}
+
+@keyframes sb-camera-glass-sweep {
+  0%, 14% { background-position: 135% 0; opacity: .18; }
+  54% { background-position: 25% 0; opacity: .48; }
+  82%, 100% { background-position: -65% 0; opacity: .14; }
+}
+
+@keyframes sb-start-button-sheen {
+  0% { left: -75%; }
+  100% { left: 145%; }
+}
+
+@media (max-width: 600px) {
+  #cameraPlaceholder .camera-emoji { width: 56px !important; height: 56px !important; border-radius: 17px !important; margin-bottom: 14px !important; }
+  #cameraPlaceholder.stage-placeholder small { font-size: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::before,
+  #cameraPlaceholder.stage-placeholder::after { animation: none !important; }
+  #cameraPlaceholder .camera-emoji,
+  .start-session-btn,
+  #primaryStartButton { transition: none !important; }
+  .start-session-btn::after,
+  #primaryStartButton::after { display: none !important; }
+}

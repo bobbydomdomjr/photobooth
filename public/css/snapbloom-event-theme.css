@@ -1,0 +1,87 @@
+/* SnapBloom: event-aware Start button and white-glass lighting.
+   Append AFTER existing photobooth styles. The Blade body already exposes
+   the event's configured theme_color as --accent. */
+
+/* The Start button follows the current event accent instead of a fixed pink. */
+.start-session-btn,
+#primaryStartButton {
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 68%, white) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 82%, white) 0%,
+    var(--accent, #ff4f91) 55%,
+    color-mix(in srgb, var(--accent, #ff4f91) 86%, black) 100%
+  ) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    0 10px 28px color-mix(in srgb, var(--accent, #ff4f91) 34%, transparent) !important;
+  transition:
+    transform .22s cubic-bezier(.2,.8,.2,1),
+    box-shadow .22s ease,
+    filter .22s ease !important;
+}
+
+.start-session-btn:hover:not(:disabled),
+#primaryStartButton:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 78%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 14px 34px color-mix(in srgb, var(--accent, #ff4f91) 43%, transparent) !important;
+  filter: brightness(1.035) !important;
+  transform: translateY(-2px) !important;
+}
+
+.start-session-btn:active:not(:disabled),
+#primaryStartButton:active:not(:disabled) {
+  transform: translateY(0) scale(.985) !important;
+}
+
+.start-session-btn:focus-visible,
+#primaryStartButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, #ff4f91) 44%, white) !important;
+  outline-offset: 3px !important;
+}
+
+/* Keep the frosted glass pearly-white, with a restrained event-colored halo. */
+#cameraPlaceholder .camera-emoji {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 34%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    0 14px 34px rgba(2,10,23,.2),
+    0 0 24px color-mix(in srgb, var(--accent, #ff4f91) 20%, transparent) !important;
+}
+
+/* Preserve the white-glass sheen while tinting the ambient light per event. */
+#cameraPlaceholder.stage-placeholder::before {
+  background:
+    radial-gradient(ellipse at 19% 42%, color-mix(in srgb, var(--accent, #ff4f91) 34%, transparent) 0%, transparent 48%),
+    radial-gradient(ellipse at 77% 21%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 24%, transparent 52%),
+    radial-gradient(ellipse at 70% 80%, color-mix(in srgb, var(--accent, #ff4f91) 23%, transparent) 0%, transparent 49%),
+    radial-gradient(ellipse at 38% 76%, rgba(220,231,245,.12) 0%, transparent 43%) !important;
+  background-size: 120% 120%, 125% 125%, 118% 118%, 115% 115% !important;
+  background-position: 0% 45%, 100% 0%, 100% 100%, 0% 100% !important;
+}
+
+#cameraPlaceholder.stage-placeholder::after {
+  background:
+    linear-gradient(112deg,
+      transparent 9%,
+      rgba(255,255,255,.012) 25%,
+      rgba(255,255,255,.10) 37%,
+      rgba(255,255,255,.045) 43%,
+      rgba(255,255,255,.012) 49%,
+      transparent 65%),
+    radial-gradient(ellipse at 82% 84%, color-mix(in srgb, var(--accent, #ff4f91) 20%, transparent) 0%, transparent 57%),
+    radial-gradient(ellipse at 12% 12%, rgba(244,249,255,.10) 0%, transparent 54%) !important;
+  background-size: 280% 100%, 150% 150%, 145% 145% !important;
+  background-position: 135% 0, 100% 100%, 0 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-session-btn,
+  #primaryStartButton {
+    transition: none !important;
+  }
+}

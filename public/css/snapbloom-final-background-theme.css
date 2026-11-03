@@ -1,0 +1,198 @@
+/* SnapBloom — consolidated final layer for event-aware ambient lighting.
+   Append this file's contents to the END of public/css/photobooth-enterprise.css.
+   The startup animation is confined to #cameraPlaceholder, so it never overlays live video. */
+
+/* Keep the event-defined --accent; #ff4f91 is only a fallback. */
+#cameraPlaceholder.stage-placeholder {
+  position: absolute !important;
+  inset: 0 !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(48, 73, 111, .40) 0%, rgba(22, 39, 64, .18) 42%, transparent 70%),
+    linear-gradient(135deg, #192b45 0%, #14243a 48%, #081323 100%) !important;
+}
+
+/* Ambient light clouds: pearl white plus a restrained tint from the active event. */
+#cameraPlaceholder.stage-placeholder::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -34% !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border-radius: 44% !important;
+  background:
+    radial-gradient(ellipse at 20% 34%, color-mix(in srgb, var(--accent, #ff4f91) 38%, transparent) 0%, color-mix(in srgb, var(--accent, #ff4f91) 15%, transparent) 22%, transparent 49%),
+    radial-gradient(ellipse at 77% 25%, rgba(232, 243, 255, .24) 0%, rgba(220, 235, 255, .075) 25%, transparent 51%),
+    radial-gradient(ellipse at 66% 79%, color-mix(in srgb, var(--accent, #ff4f91) 23%, transparent) 0%, rgba(255,255,255,.045) 25%, transparent 50%),
+    radial-gradient(ellipse at 37% 73%, rgba(255,255,255,.16) 0%, rgba(226,236,250,.05) 29%, transparent 54%);
+  background-size: 145% 145%, 155% 155%, 140% 140%, 135% 135%;
+  background-position: 0% 45%, 100% 0%, 100% 100%, 0% 100%;
+  filter: blur(38px) saturate(112%);
+  opacity: .76;
+  mix-blend-mode: screen;
+  transform: translate3d(-2%, 0, 0) scale(1);
+  transform-origin: center;
+  will-change: transform, opacity, background-position;
+  animation: snapbloom-final-light-drift 25s cubic-bezier(.45, 0, .25, 1) infinite alternate !important;
+}
+
+/* Slow pearly sheen with gentle movement; no solid overlay over the content. */
+#cameraPlaceholder.stage-placeholder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -8% !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(116deg,
+      transparent 12%,
+      rgba(255,255,255,.012) 27%,
+      rgba(255,255,255,.075) 38%,
+      rgba(255,255,255,.19) 43%,
+      rgba(255,255,255,.065) 48%,
+      rgba(255,255,255,.012) 55%,
+      transparent 71%),
+    radial-gradient(ellipse at 82% 82%, color-mix(in srgb, var(--accent, #ff4f91) 17%, transparent) 0%, transparent 58%),
+    repeating-linear-gradient(128deg, rgba(255,255,255,.012) 0 1px, transparent 1px 96px);
+  background-size: 260% 100%, 155% 155%, 100% 100%;
+  background-position: 140% 0, 100% 100%, 0 0;
+  opacity: .38;
+  mix-blend-mode: screen;
+  will-change: background-position, opacity;
+  animation: snapbloom-final-light-sheen 18s ease-in-out infinite !important;
+}
+
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* The icon stays frosted white, with only a small event-color halo. */
+#cameraPlaceholder .camera-emoji {
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 27%, white) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.23), rgba(255,255,255,.075)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.52),
+    inset 0 -1px 0 rgba(255,255,255,.09),
+    0 14px 34px rgba(2,10,23,.22),
+    0 0 25px color-mix(in srgb, var(--accent, #ff4f91) 16%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
+  backdrop-filter: blur(20px) saturate(130%) !important;
+}
+
+/* Event-aware Start button. Overrides any earlier hard-coded pink gradient. */
+.start-session-btn,
+#primaryStartButton {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 72%, white) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 82%, white) 0%,
+    var(--accent, #ff4f91) 54%,
+    color-mix(in srgb, var(--accent, #ff4f91) 82%, black) 100%
+  ) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.36),
+    0 10px 28px color-mix(in srgb, var(--accent, #ff4f91) 31%, transparent) !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease !important;
+}
+
+.start-session-btn::before,
+#primaryStartButton::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(115deg, transparent 12%, rgba(255,255,255,.24) 43%, transparent 66%) !important;
+  transform: translateX(-130%);
+  transition: transform .68s cubic-bezier(.2,.8,.2,1) !important;
+}
+
+.start-session-btn:hover:not(:disabled),
+#primaryStartButton:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 82%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    0 14px 34px color-mix(in srgb, var(--accent, #ff4f91) 40%, transparent) !important;
+  filter: brightness(1.035) !important;
+  transform: translateY(-2px) !important;
+}
+.start-session-btn:hover:not(:disabled)::before,
+#primaryStartButton:hover:not(:disabled)::before { transform: translateX(130%); }
+.start-session-btn:active:not(:disabled),
+#primaryStartButton:active:not(:disabled) { transform: translateY(0) scale(.985) !important; }
+
+/* Keep the kiosk control neutral glass until active, using the event tint. */
+.top-actions .kiosk-mode-btn,
+.kiosk-mode-btn {
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 30%, white) !important;
+  background: color-mix(in srgb, var(--accent, #ff4f91) 6%, white) !important;
+  color: color-mix(in srgb, var(--accent, #ff4f91) 80%, #172b49) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+.top-actions .kiosk-mode-btn:hover,
+.kiosk-mode-btn:hover {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 52%, white) !important;
+  background: color-mix(in srgb, var(--accent, #ff4f91) 12%, white) !important;
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--accent, #ff4f91) 14%, transparent) !important;
+}
+.top-actions .kiosk-mode-btn[aria-pressed="true"],
+.kiosk-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent, #ff4f91) !important;
+  background: var(--accent, #ff4f91) !important;
+  color: #fff !important;
+}
+
+@keyframes snapbloom-final-light-drift {
+  0% {
+    transform: translate3d(-3.2%, -1.4%, 0) rotate(-2.5deg) scale(.99);
+    background-position: 0% 48%, 100% 0%, 100% 100%, 0% 100%;
+    opacity: .65;
+  }
+  36% {
+    transform: translate3d(1.8%, 1.2%, 0) rotate(1.2deg) scale(1.045);
+    background-position: 34% 20%, 74% 18%, 76% 78%, 18% 82%;
+    opacity: .82;
+  }
+  72% {
+    transform: translate3d(3%, -1.1%, 0) rotate(2.2deg) scale(1.075);
+    background-position: 72% 75%, 22% 42%, 24% 18%, 78% 24%;
+    opacity: .72;
+  }
+  100% {
+    transform: translate3d(-1.4%, 2.2%, 0) rotate(-1.4deg) scale(1.025);
+    background-position: 100% 48%, 0% 100%, 0% 0%, 100% 78%;
+    opacity: .85;
+  }
+}
+
+@keyframes snapbloom-final-light-sheen {
+  0%, 100% { background-position: 140% 0, 100% 100%, 0 0; opacity: .24; }
+  32% { background-position: 72% 0, 70% 72%, 0 0; opacity: .40; }
+  58% { background-position: 18% 0, 32% 38%, 0 0; opacity: .47; }
+  82% { background-position: -38% 0, 4% 8%, 0 0; opacity: .30; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::before,
+  #cameraPlaceholder.stage-placeholder::after {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .start-session-btn,
+  #primaryStartButton,
+  .start-session-btn::before,
+  #primaryStartButton::before {
+    transition: none !important;
+  }
+}

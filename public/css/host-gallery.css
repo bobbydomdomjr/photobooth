@@ -1,0 +1,30 @@
+/* SnapBloom Host Gallery: reliable refresh feedback and graceful card updates. */
+.gallery-toolbar #galleryStatus { min-width: 0; }
+#galleryFeedback {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #dbe7f8;
+  border-radius: 10px;
+  color: #375a86;
+  background: #f5f9ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#galleryFeedback[hidden] { display: none !important; }
+#galleryFeedback.error {
+  border-color: #f0c6d1;
+  color: #9b2f4d;
+  background: #fff5f7;
+}
+#refreshGalleryButton:disabled { opacity: .65; cursor: wait; }
+.gallery-card-enter { animation: snapbloom-gallery-card-in .28s ease-out both; }
+.empty-gallery { grid-column: 1 / -1; }
+.empty-gallery small { max-width: 540px; line-height: 1.65; }
+.empty-gallery .secondary-link { display: inline-block; margin-top: 12px; }
+@keyframes snapbloom-gallery-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card-enter { animation: none !important; }
+}

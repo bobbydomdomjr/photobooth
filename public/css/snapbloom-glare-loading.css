@@ -1,0 +1,103 @@
+/* SnapBloom — cinematic loading glare for the startup/background lights.
+   Append this file AFTER photobooth-enterprise.css and the previous light overrides.
+   The effect is restricted to the startup placeholder; it does not cover live video. */
+
+#cameraPlaceholder.stage-placeholder {
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: #101d31 !important;
+}
+
+/* A moving lens-glare pass: narrow pearl highlight + soft bloom + event-colored halo. */
+#cameraPlaceholder.stage-placeholder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -10% !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border-radius: 0 !important;
+  background-image:
+    linear-gradient(112deg,
+      transparent 0%,
+      rgba(255,255,255,0) 31%,
+      rgba(255,255,255,.045) 39%,
+      rgba(255,255,255,.22) 44%,
+      rgba(255,255,255,.86) 47%,
+      rgba(255,255,255,.28) 49%,
+      rgba(255,255,255,.055) 54%,
+      transparent 64%),
+    radial-gradient(ellipse at center,
+      rgba(255,255,255,.78) 0%,
+      rgba(255,255,255,.27) 12%,
+      rgba(255,255,255,.07) 30%,
+      transparent 68%),
+    radial-gradient(ellipse at center,
+      color-mix(in srgb, var(--accent, #ff4f91) 35%, transparent) 0%,
+      color-mix(in srgb, var(--accent, #ff4f91) 13%, transparent) 36%,
+      transparent 72%),
+    linear-gradient(112deg,
+      transparent 22%,
+      rgba(255,255,255,.025) 42%,
+      rgba(255,255,255,.12) 48%,
+      rgba(255,255,255,.025) 54%,
+      transparent 74%);
+  background-repeat: no-repeat;
+  background-size: 330% 100%, 22% 58%, 38% 90%, 260% 100%;
+  background-position: 155% 0, 125% 50%, 120% 52%, 145% 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: blur(.25px);
+  transform: translate3d(0, 0, 0) skewX(-4deg);
+  transform-origin: center;
+  will-change: background-position, opacity, transform;
+  animation: snapbloom-lens-glare-loading 7.8s cubic-bezier(.42, 0, .24, 1) infinite !important;
+}
+
+/* Keep startup copy/icons above the moving glare. */
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@keyframes snapbloom-lens-glare-loading {
+  0%, 12% {
+    background-position: 155% 0, 125% 50%, 120% 52%, 145% 0;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) skewX(-4deg) scale(1.015);
+  }
+  22% {
+    opacity: .26;
+  }
+  37% {
+    background-position: 85% 0, 85% 49%, 83% 50%, 80% 0;
+    opacity: .72;
+    transform: translate3d(-.3%, 0, 0) skewX(-2deg) scale(1.01);
+  }
+  51% {
+    background-position: 28% 0, 42% 48%, 38% 48%, 18% 0;
+    opacity: .48;
+    transform: translate3d(.2%, 0, 0) skewX(1deg) scale(1);
+  }
+  67% {
+    background-position: -65% 0, -18% 47%, -22% 45%, -72% 0;
+    opacity: .08;
+    transform: translate3d(.6%, 0, 0) skewX(3deg) scale(.995);
+  }
+  68%, 100% {
+    background-position: -75% 0, -30% 47%, -34% 45%, -82% 0;
+    opacity: 0;
+    transform: translate3d(.6%, 0, 0) skewX(3deg) scale(.995);
+  }
+}
+
+/* Respect reduced motion; retain a faint static pearl highlight instead. */
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::after {
+    animation: none !important;
+    background-position: 50% 0, 50% 50%, 50% 52%, 50% 0;
+    opacity: .16;
+    will-change: auto;
+    transform: none;
+  }
+}

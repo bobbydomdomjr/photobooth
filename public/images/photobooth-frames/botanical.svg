@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000" preserveAspectRatio="none">
+  <rect x="13" y="13" width="574" height="974" rx="30" fill="none" stroke="#5b836a" stroke-width="9"/>
+  <rect x="25" y="25" width="550" height="950" rx="24" fill="none" stroke="#d2ad67" stroke-width="3"/>
+  <g fill="none" stroke="#517c60" stroke-width="5" stroke-linecap="round"><path d="M35 170 Q105 112 80 42 M35 115 Q76 108 88 72 M47 143 Q20 102 29 79 M565 830 Q495 888 520 958 M553 857 Q512 866 500 902 M563 882 Q590 922 581 945"/></g>
+  <g fill="#c9dfc8" stroke="#517c60" stroke-width="2"><ellipse cx="62" cy="100" rx="11" ry="26" transform="rotate(50 62 100)"/><ellipse cx="49" cy="80" rx="10" ry="25" transform="rotate(-22 49 80)"/><ellipse cx="83" cy="68" rx="10" ry="25" transform="rotate(38 83 68)"/><ellipse cx="540" cy="900" rx="11" ry="26" transform="rotate(50 540 900)"/><ellipse cx="551" cy="925" rx="10" ry="25" transform="rotate(-22 551 925)"/><ellipse cx="517" cy="933" rx="10" ry="25" transform="rotate(38 517 933)"/></g>
+  <g fill="#d2ad67"><circle cx="90" cy="125" r="5"/><circle cx="508" cy="870" r="5"/><circle cx="522" cy="851" r="4"/><circle cx="70" cy="148" r="4"/></g>
+</svg>

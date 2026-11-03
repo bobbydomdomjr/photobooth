@@ -1,0 +1,2351 @@
+/* SnapBloom enterprise guest experience. Loaded after the legacy theme to keep
+   existing feature styles while replacing the conflicting workspace layouts. */
+:root {
+  --page-bg: #f4f6fb;
+  --ink: #182230;
+  --muted: #687588;
+  --line: #e2e8f0;
+  --soft: #edf3ff;
+  --shadow: 0 14px 38px rgba(22, 37, 65, .08);
+}
+
+html { background: var(--page-bg) !important; scroll-behavior: smooth; }
+body {
+  color: var(--ink) !important;
+  background: var(--page-bg) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, video:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 46%, white) !important;
+  outline-offset: 3px;
+}
+
+.topbar {
+  position: relative;
+  min-height: 72px !important;
+  padding: 12px clamp(18px, 4vw, 64px) !important;
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid #e6ebf2 !important;
+  box-shadow: 0 3px 16px rgba(20, 38, 68, .025);
+}
+.brand { color: #172b4d !important; letter-spacing: -.65px !important; }
+.brand-mark { border-radius: 11px !important; background: color-mix(in srgb, var(--accent) 12%, white) !important; }
+.top-event strong { color: #1c2e48; font-size: 12px !important; letter-spacing: .015em; }
+.top-event small { color: #77849a !important; letter-spacing: 1.25px !important; }
+.text-link, .secondary-link { color: #52647c !important; }
+.text-link:hover, .secondary-link:hover { color: var(--accent) !important; }
+.studio-wrap { width: min(1440px, calc(100% - 48px)) !important; }
+.welcome-strip { padding: 28px 4px 20px !important; }
+.welcome-strip .eyebrow, .eyebrow { color: var(--accent) !important; letter-spacing: 1.45px !important; }
+.welcome-strip h1 { color: #152747 !important; letter-spacing: -1.15px !important; }
+.welcome-strip p:not(.eyebrow) { color: #64748b !important; }
+.welcome-stickers { opacity: .48 !important; }
+
+/* The workspace is a grid, not a stack of absolute-positioned layers. */
+.editor-frame {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  grid-template-rows: clamp(420px, 43vw, 570px) auto !important;
+  gap: 14px 16px !important;
+  height: auto !important;
+  margin: 8px 0 30px !important;
+  align-items: stretch !important;
+}
+.editor-frame > .tool-rail {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 76px !important;
+  height: fit-content !important;
+  padding: 7px !important;
+  gap: 6px !important;
+  background: #fff !important;
+  border: 1px solid #e5eaf2 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px rgba(23, 42, 75, .055) !important;
+  backdrop-filter: none !important;
+}
+.editor-frame > .tool-rail .tool-btn {
+  width: 60px !important;
+  min-height: 63px !important;
+  padding: 9px 3px !important;
+  gap: 6px !important;
+  border-radius: 12px !important;
+  color: #63728a !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+}
+.editor-frame > .tool-rail .tool-btn svg { width: 21px !important; height: 21px !important; }
+.editor-frame > .tool-rail .tool-btn:hover { background: #f4f7fc !important; color: #244978 !important; }
+.editor-frame > .tool-rail .tool-btn.active {
+  background: color-mix(in srgb, var(--accent) 10%, white) !important;
+  color: var(--accent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, white);
+}
+
+.editor-frame > .custom-panel.closed { display: none !important; }
+.editor-frame > .custom-panel:not(.closed) {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  border: 1px solid #e3e9f2 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 10px 30px rgba(23, 42, 75, .07) !important;
+  backdrop-filter: none !important;
+}
+.editor-frame.has-open-panel {
+  grid-template-columns: 76px minmax(275px, 320px) minmax(0, 1fr) !important;
+}
+.editor-frame.has-open-panel > .custom-panel:not(.closed) { grid-column: 2 !important; }
+.editor-frame.has-open-panel > .camera-stage { grid-column: 3 !important; }
+.editor-frame.has-open-panel > #shotReview { grid-column: 3 !important; }
+.custom-head {
+  min-height: 58px !important;
+  padding: 15px 16px 12px !important;
+  border-bottom: 1px solid #edf0f5;
+}
+.custom-head h2 { color: #1d304e !important; font-size: 17px !important; font-weight: 750 !important; }
+.close-panel { background: #f4f6fa !important; color: #5d6c82 !important; }
+.panel-content { padding: 14px 15px 18px !important; scrollbar-color: #cdd7e5 transparent !important; }
+.panel-help { color: #68788d !important; font-size: 11px !important; line-height: 1.6 !important; }
+.field-card { border-color: #e5eaf2 !important; border-radius: 13px !important; background: #fbfcfe !important; }
+.field-card h3, .section-label { color: #243854 !important; }
+.field-row label, .field-card > label, .delivery-form label, .event-form label, .auth-card label { color: #40516a !important; }
+.text-input, .field-card input:not([type=range]):not([type=color]), .field-card select, .full-select {
+  border-color: #dbe3ee !important;
+  border-radius: 9px !important;
+  color: #21324a !important;
+  background: #fff !important;
+}
+.preset.selected .preset-preview { box-shadow: 0 0 0 1px var(--accent), 0 0 0 3px color-mix(in srgb, var(--accent) 12%, white) !important; }
+.preset.selected:after { border-color: var(--accent) !important; }
+.preset.selected .preset-label { color: var(--accent) !important; }
+.range { accent-color: var(--accent) !important; }
+
+/* Live camera: keep the whole image free from captured-photo tiles. */
+.editor-frame > .camera-stage {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 420px !important;
+  height: 100% !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 20px !important;
+  background: #15233a !important;
+  box-shadow: 0 12px 32px rgba(18, 34, 60, .14) !important;
+}
+.camera-stage video { object-fit: cover !important; }
+.camera-stage .stage-dim { background: linear-gradient(180deg, rgba(7,18,35,.10), transparent 24%, transparent 62%, rgba(7,18,35,.38)) !important; }
+.stage-placeholder { align-items: center !important; justify-content: center !important; padding: 30px !important; background: radial-gradient(ellipse at center, rgba(44,75,118,.42), rgba(10,22,40,.25)) !important; }
+.stage-placeholder > div { width: min(360px, 70%) !important; margin: 0 !important; text-align: center !important; }
+.camera-emoji { display: grid !important; place-items: center; width: 66px; height: 66px; margin: 0 auto 18px !important; border: 1px solid rgba(255,255,255,.24); border-radius: 20px; background: rgba(255,255,255,.09); font-size: 31px !important; }
+.stage-placeholder strong { font-size: clamp(17px, 1.8vw, 22px) !important; letter-spacing: -.25px; }
+.stage-placeholder small { max-width: 300px; margin: 8px auto 0 !important; color: #d7e1f0 !important; font-size: 12px !important; }
+.stage-info { top: 16px !important; right: 16px !important; padding: 8px 11px !important; border-color: #ffffff2b !important; border-radius: 9px !important; background: rgba(12, 25, 44, .66) !important; color: #f8fbff !important; font-size: 10px !important; }
+.status-dot.on { background: #49d7a0 !important; box-shadow: 0 0 0 4px rgba(73,215,160,.15) !important; }
+.stage-footer {
+  padding: 26px 23px 20px !important;
+  background: linear-gradient(0deg, rgba(7,17,31,.86), rgba(7,17,31,.22) 72%, transparent) !important;
+  align-items: flex-end !important;
+}
+.stage-kicker { color: #c5d6f0 !important; }
+.stage-footer strong { color: #fff !important; font-size: 15px !important; font-weight: 700 !important; }
+.stage-footer small { color: #d3ddec !important; }
+.start-session-btn {
+  min-height: 46px !important;
+  padding: 12px 18px !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, #fff) !important;
+  border-radius: 11px !important;
+  background: var(--accent) !important;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 25%, transparent) !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+}
+.start-session-btn:hover:not(:disabled) { filter: brightness(.96); transform: translateY(-1px); }
+.start-session-btn:disabled { opacity: .65; cursor: wait; }
+.start-session-icon { font-size: 13px !important; }
+.start-session-note { max-width: 170px; color: #d2deef !important; font-size: 10px !important; line-height: 1.45; }
+.countdown { background: rgba(7, 16, 31, .64) !important; backdrop-filter: blur(3px); }
+.countdown-card { border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 23px 30px; background: rgba(12,25,44,.65); box-shadow: 0 15px 50px #0004; }
+.countdown-eyebrow { font-size: 10px !important; letter-spacing: 2px; }
+.countdown-number { line-height: 1.05; }
+
+/* Photo review is a real filmstrip below the camera, never over its picture. */
+#shotReview.shot-preview-panel {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 195px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 16px 17px 15px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 6px 20px rgba(23,42,75,.045) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  animation: none !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+}
+.editor-frame.has-open-panel > #shotReview.shot-preview-panel { grid-column: 3 !important; grid-row: 2 !important; }
+#shotReview .shot-review-head {
+  display: flex !important;
+  min-height: 0 !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#shotReview .shot-review-title { display: grid; gap: 3px; min-width: 0; }
+#shotReview .shot-review-kicker { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.45px; }
+#shotReview .shot-review-title > strong { color: #21334e; font-size: 14px; font-weight: 750; }
+#shotReview #shotPreviewStatus {
+  display: block !important;
+  max-width: 660px;
+  margin: 0 !important;
+  color: #718097 !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+}
+#shotReview .shot-review-actions { display: flex !important; align-items: center; flex-direction: row !important; flex-wrap: wrap; justify-content: flex-end !important; gap: 7px !important; margin: 0 !important; }
+#shotReview .shot-review-actions > * { flex: none !important; min-width: 88px; min-height: 34px !important; padding: 8px 11px !important; border-radius: 9px !important; font-size: 10px !important; box-shadow: none !important; }
+#shotReview .shot-progress {
+  flex: none !important;
+  margin: 0 0 11px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+#shotReview .shot-progress-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px !important; color: #65758b !important; font-size: 10px !important; }
+#shotReview .shot-progress-label strong { color: #31445f !important; font-size: 10px !important; font-weight: 700 !important; }
+#shotReview .shot-progress-track {
+  display: block;
+  width: 100%;
+  height: 5px !important;
+  overflow: hidden;
+  border-radius: 99px !important;
+  background: #e9eef5 !important;
+}
+#shotReview .shot-progress-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent) !important; transition: width .25s ease; }
+#shotReview .shot-review-grid {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(126px, 15.5%) !important;
+  grid-template-columns: none !important;
+  align-content: stretch !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex: none !important;
+  padding: 2px 3px 9px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin !important;
+  scrollbar-color: #cbd5e1 transparent !important;
+}
+#shotReview .shot-card,
+#shotReview .shot-card.photo-polaroid {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 6px !important;
+  overflow: hidden !important;
+  border: 1px solid #e4eaf2 !important;
+  border-radius: 12px !important;
+  background: #fbfcfe !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease !important;
+}
+#shotReview .shot-card.has-photo { border-color: #d5e1f5 !important; background: #fff !important; }
+#shotReview .shot-card.is-active-shot { border-color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 4%, white) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 13%, white) !important; }
+#shotReview .shot-card > img,
+#shotReview .shot-card .shot-placeholder-thumb {
+  display: flex !important;
+  flex: none !important;
+  width: 100% !important;
+  height: 82px !important;
+  min-height: 82px !important;
+  aspect-ratio: 4 / 3 !important;
+  object-fit: cover !important;
+  border-radius: 7px !important;
+}
+#shotReview .shot-placeholder-thumb {
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  color: #5e6f86 !important;
+  background: #edf2f8 !important;
+  border: 1px dashed #cbd5e1 !important;
+}
+#shotReview .shot-placeholder-thumb strong { color: #4a5d77 !important; font-size: 20px !important; font-weight: 750 !important; }
+#shotReview .shot-placeholder-thumb small { color: #79889d !important; font-size: 9px !important; }
+#shotReview .shot-card-meta { display: grid !important; gap: 6px !important; min-width: 0 !important; }
+#shotReview .shot-card-meta > strong { color: #40516a !important; font-size: 10px !important; font-weight: 700 !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
+#shotReview .shot-card-hint { color: #8794a6 !important; font-size: 9px !important; }
+#shotReview .shot-card-actions { display: flex !important; gap: 5px !important; }
+#shotReview .shot-card-actions .tiny-btn { flex: 1; min-width: 0; padding: 6px 5px !important; border: 1px solid #dfe6f0 !important; border-radius: 7px !important; background: #fff !important; color: #465a74 !important; font-size: 9px !important; box-shadow: none !important; }
+#shotReview .shot-card-actions .tiny-btn:hover { background: #f2f6fc !important; border-color: #bccce2 !important; }
+#shotReview .shot-card-actions .tiny-btn.danger { color: #a23b4b !important; }
+#shotReview .shot-review-note { grid-column: auto !important; max-width: 360px; align-self: center; margin: 0 !important; color: #6b7b90 !important; font-size: 10px !important; line-height: 1.5; }
+#shotReview .shot-preview-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex: none !important;
+  margin: 1px 0 0 !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid #edf1f6 !important;
+  background: transparent !important;
+}
+#shotReview .shot-preview-tip { display: flex; align-items: center; gap: 8px; min-width: 0; color: #687990; font-size: 10px; line-height: 1.45; }
+#shotReview .shot-preview-tip > span:first-child { display: grid; place-items: center; flex: none; width: 23px; height: 23px; border-radius: 7px; background: #ecf8f1; color: #17804e; font-size: 12px; font-weight: 800; }
+#shotReview .shot-preview-footer .primary-btn { width: auto !important; min-width: 205px; min-height: 40px !important; padding: 10px 15px !important; border-radius: 10px !important; background: var(--accent) !important; border-color: var(--accent) !important; box-shadow: none !important; font-size: 11px !important; white-space: nowrap; }
+#shotReview .shot-preview-footer .primary-btn:disabled { opacity: .45 !important; cursor: not-allowed !important; }
+
+/* Clear functional buttons, readable status, and consistent surfaces. */
+.primary-btn { border-color: var(--accent) !important; background: var(--accent) !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 16%, transparent) !important; }
+.primary-btn:hover:not(:disabled) { border-color: var(--accent) !important; filter: brightness(.95); }
+.secondary-btn { border-color: #dce4ef !important; background: #fff !important; color: #40536d !important; box-shadow: none !important; }
+.secondary-btn:hover:not(:disabled) { border-color: #b8c8df !important; background: #f6f9fd !important; color: #1e416f !important; }
+.text-button { color: #65758b !important; }
+.text-button:hover { background: #f2f5fa !important; color: #314764 !important; }
+.result-section { border-color: #e2e8f0 !important; border-radius: 16px !important; box-shadow: 0 8px 25px rgba(23,42,75,.045) !important; }
+.result-section .result-header h2 { color: #1c304e !important; }
+.result-section .result-header p:not(.eyebrow), .status-message { color: #64748b !important; }
+.result-section .result-board { border-color: #e5ebf3 !important; border-radius: 13px !important; background: #f7f9fc !important; }
+.result-section .delivery-row, .result-section.is-empty .delivery-row { border-color: #e2e8f0 !important; background: #fff !important; }
+.privacy-note { color: #718096 !important; }
+.site-footer { border-top-color: #e3e9f1 !important; background: #fff !important; color: #728096 !important; }
+.site-footer span:first-child { color: #334866 !important; }
+
+@media (max-width: 1050px) and (min-width: 901px) {
+  .studio-wrap { width: min(100% - 32px, 1120px) !important; }
+  .editor-frame { grid-template-columns: 68px minmax(0, 1fr) !important; grid-template-rows: clamp(400px, 48vw, 530px) auto !important; gap: 12px !important; }
+  .editor-frame > .tool-rail { width: 68px !important; }
+  .editor-frame > .tool-rail .tool-btn { width: 54px !important; min-height: 58px !important; }
+  .editor-frame.has-open-panel { grid-template-columns: 68px minmax(250px, 290px) minmax(0, 1fr) !important; }
+  #shotReview .shot-review-grid { grid-auto-columns: minmax(116px, 22%) !important; }
+  #shotReview .shot-review-footer { gap: 10px !important; }
+  .stage-footer { padding: 20px 16px 17px !important; }
+}
+
+@media (max-width: 900px) {
+  .editor-frame.has-open-panel { grid-template-columns: minmax(0, 1fr) !important; }
+  .studio-wrap { width: min(100% - 28px, 760px) !important; }
+  .topbar { gap: 12px !important; flex-wrap: wrap; }
+  .top-event { order: 3; width: 100%; text-align: left !important; }
+  .top-actions { gap: 12px !important; }
+  .welcome-strip { align-items: flex-start !important; padding: 23px 0 17px !important; }
+  .welcome-strip h1 { font-size: clamp(24px, 5vw, 32px) !important; }
+  .editor-frame {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    gap: 12px !important;
+    margin-top: 5px !important;
+  }
+  .editor-frame > .tool-rail {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 5px !important;
+    gap: 5px !important;
+    border-radius: 14px !important;
+  }
+  .editor-frame > .tool-rail .tool-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    padding: 7px 3px !important;
+    gap: 5px !important;
+    border-radius: 10px !important;
+    font-size: 10px !important;
+  }
+  .editor-frame > .tool-rail .tool-btn svg { width: 18px !important; height: 18px !important; }
+  .editor-frame > .custom-panel:not(.closed) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    height: min(440px, 52vh) !important;
+    max-height: min(440px, 52vh) !important;
+  }
+  .editor-frame > .camera-stage {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    min-height: 0 !important;
+    height: clamp(340px, 56vh, 520px) !important;
+    max-height: 520px !important;
+    border-radius: 17px !important;
+  }
+  #shotReview.shot-preview-panel,
+  .editor-frame.has-open-panel > #shotReview.shot-preview-panel {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    min-height: 0 !important;
+    padding: 13px !important;
+  }
+  #shotReview .shot-review-grid { grid-auto-columns: minmax(125px, 28%) !important; }
+  #shotReview .shot-card > img, #shotReview .shot-card .shot-placeholder-thumb { height: 78px !important; min-height: 78px !important; }
+  .stage-footer { padding: 20px 17px 16px !important; }
+  .result-section .result-header { flex-direction: column !important; }
+  .result-section .result-actions { width: 100%; }
+  .result-section .result-actions > * { flex: 1 1 140px; }
+}
+
+@media (max-width: 600px) {
+  .studio-wrap { width: calc(100% - 20px) !important; }
+  .topbar { padding: 10px 13px !important; }
+  .brand { font-size: 19px !important; }
+  .top-actions { gap: 10px !important; }
+  .text-link { font-size: 10px !important; }
+  .top-event strong { font-size: 11px !important; }
+  .top-event small { font-size: 9px !important; }
+  .welcome-strip { padding: 19px 0 14px !important; gap: 8px !important; }
+  .welcome-strip .eyebrow { font-size: 9px !important; }
+  .welcome-strip h1 { font-size: 24px !important; }
+  .welcome-strip p:not(.eyebrow) { font-size: 11px !important; }
+  .welcome-art { max-width: 86px !important; max-height: 58px !important; }
+  .welcome-stickers { display: none !important; }
+  .editor-frame { gap: 9px !important; margin-bottom: 22px !important; }
+  .editor-frame > .tool-rail { gap: 3px !important; }
+  .editor-frame > .tool-rail .tool-btn { min-height: 48px !important; font-size: 9px !important; }
+  .editor-frame > .tool-rail .tool-btn svg { width: 17px !important; height: 17px !important; }
+  .editor-frame > .camera-stage { height: clamp(320px, 54vh, 430px) !important; border-radius: 15px !important; }
+  .stage-info { top: 10px !important; right: 10px !important; padding: 7px 9px !important; font-size: 9px !important; }
+  .stage-placeholder { padding: 20px !important; }
+  .stage-placeholder > div { width: 90% !important; }
+  .camera-emoji { width: 52px !important; height: 52px !important; margin-bottom: 13px !important; border-radius: 15px !important; font-size: 25px !important; }
+  .stage-footer { align-items: stretch !important; flex-direction: column !important; gap: 10px !important; padding: 50px 13px 12px !important; }
+  .stage-footer > div:first-child { gap: 4px !important; }
+  .stage-footer strong { font-size: 13px !important; }
+  .stage-footer small { font-size: 10px !important; }
+  .stage-controls { justify-content: flex-start !important; gap: 8px !important; }
+  .start-session-btn { min-height: 42px !important; padding: 10px 15px !important; }
+  .start-session-note { max-width: 190px !important; font-size: 9px !important; }
+  #shotReview .shot-review-head { align-items: flex-start !important; flex-direction: column !important; gap: 10px !important; }
+  #shotReview .shot-review-actions { width: 100%; justify-content: flex-start !important; }
+  #shotReview .shot-review-actions > * { flex: 1 !important; }
+  #shotReview .shot-review-grid { grid-auto-columns: minmax(112px, 34%) !important; gap: 7px !important; }
+  #shotReview .shot-card > img, #shotReview .shot-card .shot-placeholder-thumb { height: 72px !important; min-height: 72px !important; }
+  #shotReview .shot-preview-footer { align-items: stretch !important; flex-direction: column !important; gap: 9px !important; }
+  #shotReview .shot-preview-footer .primary-btn { width: 100% !important; min-width: 0 !important; }
+  #shotReview .shot-preview-tip { font-size: 9px !important; }
+  .result-section { padding: 13px !important; }
+  .result-section .delivery-row, .result-section.is-empty .delivery-row { align-items: flex-start !important; flex-direction: column !important; gap: 7px !important; }
+  .privacy-note { white-space: normal !important; }
+  .preview-dialog, .print-dialog, .qr-dialog { max-width: calc(100% - 14px) !important; border-radius: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Final specificity pass: neutralize the previous experimental theme's late rules. */
+.brand > span:last-child > span { color: var(--accent) !important; }
+.brand-mark { color: var(--accent) !important; }
+.editor-frame > .tool-rail {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+.editor-frame > .tool-rail .tool-btn {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 60px !important;
+  flex-direction: column !important;
+  white-space: normal !important;
+  position: relative !important;
+}
+.editor-frame > .tool-rail .tool-btn.active::after { background: var(--accent) !important; }
+.stage-info {
+  left: auto !important;
+  right: 16px !important;
+  width: max-content !important;
+  max-width: calc(100% - 32px) !important;
+  border-radius: 9px !important;
+}
+#shotReview .shot-placeholder-thumb,
+#shotReview .shot-card.photo-polaroid .shot-placeholder-thumb {
+  background: #edf2f8 !important;
+  background-image: none !important;
+  color: #5e6f86 !important;
+  border: 1px dashed #cbd5e1 !important;
+}
+#shotReview .shot-card.photo-polaroid .shot-placeholder-thumb strong { color: #4a5d77 !important; }
+#shotReview .shot-card.photo-polaroid .shot-placeholder-thumb small { color: #79889d !important; }
+#shotReview .shot-review-actions > .secondary-btn {
+  border: 1px solid #dce4ef !important;
+  background: #fff !important;
+  color: #40536d !important;
+  box-shadow: none !important;
+}
+#shotReview .shot-review-actions > .text-button {
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #65758b !important;
+  box-shadow: none !important;
+}
+#shotReview .shot-preview-footer .primary-btn { border-color: var(--accent) !important; background: var(--accent) !important; }
+
+@media (max-width: 1050px) and (min-width: 901px) {
+  .editor-frame > .tool-rail .tool-btn { width: 54px !important; }
+}
+@media (max-width: 900px) {
+  .editor-frame > .tool-rail {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    flex-direction: row !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    align-items: stretch !important;
+  }
+  .editor-frame > .tool-rail .tool-btn {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex-direction: column !important;
+  }
+  .stage-info { left: auto !important; right: 12px !important; max-width: calc(100% - 24px) !important; }
+}
+@media (max-width: 600px) {
+  .stage-placeholder { inset: 0 0 145px 0 !important; }
+  .stage-info { top: 10px !important; right: 10px !important; max-width: calc(100% - 20px) !important; }
+  .editor-frame > .tool-rail .tool-btn { flex-direction: column !important; }
+  #shotReview .shot-review-actions > .secondary-btn,
+  #shotReview .shot-review-actions > .text-button { min-width: 0 !important; }
+}
+
+/* Accent consistency for interactive states and the photo-review controls. */
+.editor-frame > .tool-rail .tool-btn:hover {
+  color: #244978 !important;
+  background: #f4f7fc !important;
+  border-color: #e2e8f0 !important;
+}
+.editor-frame > .tool-rail .tool-btn.active {
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 10%, white) !important;
+  border-color: color-mix(in srgb, var(--accent) 22%, white) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 8%, white) !important;
+}
+#shotReview .shot-card.photo-polaroid.is-active-shot {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, white) !important;
+  outline-offset: 2px !important;
+}
+#shotReview .shot-card.photo-polaroid .shot-card-actions .tiny-btn {
+  border-color: #dfe6f0 !important;
+  background: #fff !important;
+  color: #465a74 !important;
+}
+#shotReview .shot-card.photo-polaroid .shot-card-actions .tiny-btn:hover {
+  border-color: #bccce2 !important;
+  background: #f2f6fc !important;
+}
+#shotReview .shot-card.photo-polaroid .shot-card-actions .tiny-btn.danger { color: #a23b4b !important; }
+
+/* Enterprise treatment for the customization workspace. */
+.preset-preview {
+  border-color: #e2e8f0 !important;
+  background: #f7f9fc !important;
+}
+.preset:hover .preset-preview {
+  border-color: #c9d7eb !important;
+  background: #f1f6fd !important;
+}
+.preset.selected .preset-preview {
+  border-color: color-mix(in srgb, var(--accent) 35%, white) !important;
+  background: color-mix(in srgb, var(--accent) 5%, white) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, white) !important;
+}
+.preset.selected:after { border-color: var(--accent) !important; }
+.preset-label { color: #64748b !important; }
+.preset.selected .preset-label { color: var(--accent) !important; }
+.mini-grid { border-color: #e4eaf2 !important; }
+.mini-grid b { background: #adc4e6 !important; border-color: #f8fbff !important; }
+.field-card, .palm-control-card {
+  border-color: #e2e8f0 !important;
+  background: #fbfcfe !important;
+}
+.field-card h3, .section-label { color: #243854 !important; }
+.field-row label, .field-card > label, .delivery-form label, .event-form label, .auth-card label { color: #40516a !important; }
+.text-input:focus, .field-card input:focus, .field-card select:focus, .full-select:focus,
+.frame-template-toolbar input:focus, .frame-template-toolbar select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, white) !important;
+}
+.field-row span { color: var(--accent) !important; }
+.filter-option.active { border-color: var(--accent) !important; color: var(--accent) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, white) !important; }
+.panel-foot { border-top-color: #e2e8f0 !important; background: #fff !important; }
+.micro-copy, .tiny-status { color: #78869a !important; }
+
+/* Keep camera and photo strip geometry stable when the customization drawer opens.
+   The drawer is removed from grid flow on desktop instead of consuming a column. */
+@media (min-width: 901px) {
+  .editor-frame,
+  .editor-frame.has-open-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    grid-template-rows: clamp(420px, 43vw, 570px) auto !important;
+    overflow: visible !important;
+  }
+
+  .editor-frame > .custom-panel:not(.closed),
+  .editor-frame.has-open-panel > .custom-panel:not(.closed) {
+    position: absolute !important;
+    inset: 0 auto auto 92px !important;
+    z-index: 20 !important;
+    display: flex !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: min(360px, calc(100% - 108px)) !important;
+    height: min(460px, calc(100vh - 190px)) !important;
+    max-height: calc(100vh - 190px) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+
+  .editor-frame > .camera-stage,
+  .editor-frame.has-open-panel > .camera-stage {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #shotReview.shot-preview-panel,
+  .editor-frame.has-open-panel > #shotReview.shot-preview-panel {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .stage-placeholder {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    justify-content: center !important;
+  }
+
+  .editor-frame.has-open-panel > .camera-stage .stage-placeholder {
+    justify-content: flex-end !important;
+    padding: 30px 24px 30px 380px !important;
+  }
+
+  .stage-placeholder > div {
+    width: min(360px, 100%) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .stage-placeholder strong,
+  .stage-placeholder small {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1050px) {
+  .editor-frame,
+  .editor-frame.has-open-panel {
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+  }
+
+  .editor-frame > .custom-panel:not(.closed),
+  .editor-frame.has-open-panel > .custom-panel:not(.closed) {
+    left: 80px !important;
+    width: min(330px, calc(100% - 94px)) !important;
+  }
+
+  .editor-frame.has-open-panel > .camera-stage .stage-placeholder {
+    padding-left: 350px !important;
+  }
+}
+
+/* On tablets and phones, stack the settings panel above the camera instead of
+   leaving desktop grid-column assignments active outside the visible viewport. */
+@media (max-width: 900px) {
+  .editor-frame,
+  .editor-frame.has-open-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .editor-frame > .custom-panel:not(.closed),
+  .editor-frame.has-open-panel > .custom-panel:not(.closed) {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(440px, 52vh) !important;
+    max-height: min(440px, 52vh) !important;
+    margin: 0 !important;
+  }
+
+  .editor-frame > .camera-stage,
+  .editor-frame.has-open-panel > .camera-stage {
+    position: relative !important;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #shotReview.shot-preview-panel,
+  .editor-frame.has-open-panel > #shotReview.shot-preview-panel {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+
+/* Shutter flash + captured photo flying into its filmstrip slot. */
+.camera-stage.is-photo-flashing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  animation: snapbloom-camera-flash 390ms ease-out both;
+}
+
+@keyframes snapbloom-camera-flash {
+  0% { opacity: 0; }
+  9% { opacity: .94; }
+  23% { opacity: .46; }
+  100% { opacity: 0; }
+}
+
+.photo-flight-clone {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 5px solid rgba(255,255,255,.98) !important;
+  border-radius: 22px;
+  object-fit: cover !important;
+  box-shadow: 0 18px 52px rgba(24, 34, 55, .30), 0 0 0 1px rgba(255,255,255,.4) !important;
+  pointer-events: none !important;
+  transform-origin: center center !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+#shotReview .shot-card > img.photo-arrived {
+  animation: snapbloom-thumbnail-arrive 440ms cubic-bezier(.2,.8,.25,1) both;
+}
+
+@keyframes snapbloom-thumbnail-arrive {
+  0% { opacity: .72; transform: scale(.94); }
+  68% { opacity: 1; transform: scale(1.035); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-stage.is-photo-flashing::after { animation-duration: 1ms; }
+  .photo-flight-clone,
+  #shotReview .shot-card > img.photo-arrived { animation: none !important; }
+}
+
+
+/* SnapBloom countdown: keep the live camera fully visible, with crisp readable text. */
+#countdown.countdown {
+  z-index: 10 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
+  text-shadow: none !important;
+}
+
+#countdown .countdown-card {
+  position: relative !important;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(420px, calc(100% - 28px));
+  padding: 22px 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: snapbloom-countdown-enter 300ms cubic-bezier(.2,.8,.2,1) both !important;
+}
+
+#countdown .countdown-eyebrow {
+  color: rgba(255,255,255,.96) !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: 2.3px !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.92), 0 0 2px rgba(0,0,0,.8) !important;
+}
+
+#countdown .countdown-number {
+  display: block;
+  color: #fff !important;
+  font-size: clamp(76px, 10vw, 124px) !important;
+  font-weight: 900 !important;
+  line-height: .98 !important;
+  letter-spacing: -4px !important;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 18px rgba(0,0,0,.82),
+    0 0 28px color-mix(in srgb, var(--accent, #ff4f91) 58%, transparent),
+    0 1px 1px rgba(0,0,0,.5) !important;
+  -webkit-text-stroke: .6px rgba(255,255,255,.24);
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+#countdown .countdown-number.countdown-tick {
+  animation: snapbloom-countdown-tick 680ms cubic-bezier(.16,1,.3,1) both !important;
+}
+
+#countdown .countdown-number.countdown-tick.countdown-final-tick {
+  animation-name: snapbloom-countdown-final !important;
+}
+
+#countdown .countdown-message {
+  max-width: 300px;
+  color: rgba(255,255,255,.98) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  line-height: 1.5 !important;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0,0,0,.92), 0 0 2px rgba(0,0,0,.85) !important;
+}
+
+#countdown.prepare-mode .countdown-card {
+  animation-duration: 340ms !important;
+}
+
+#countdown.prepare-mode .countdown-number {
+  font-size: clamp(38px, 5.5vw, 62px) !important;
+  letter-spacing: -1.5px !important;
+}
+
+@keyframes snapbloom-countdown-enter {
+  0% { opacity: 0; transform: translateY(8px) scale(.965); }
+  70% { opacity: 1; transform: translateY(-1px) scale(1.008); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes snapbloom-countdown-tick {
+  0% { opacity: .45; transform: scale(.78); filter: blur(1.5px) brightness(1.35); }
+  58% { opacity: 1; transform: scale(1.07); filter: blur(0) brightness(1.12); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+
+@keyframes snapbloom-countdown-final {
+  0% { opacity: .4; transform: scale(.76); filter: blur(1.5px) brightness(1.25); }
+  52% { opacity: 1; transform: scale(1.12); filter: blur(0) brightness(1.35); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1.08); }
+}
+
+@media (max-width: 600px) {
+  #countdown .countdown-card { padding: 16px 12px !important; gap: 8px; }
+  #countdown .countdown-number { font-size: clamp(64px, 20vw, 92px) !important; letter-spacing: -2px !important; }
+  #countdown .countdown-message { font-size: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #countdown .countdown-card,
+  #countdown .countdown-number,
+  #countdown .countdown-number.countdown-tick,
+  #countdown .countdown-number.countdown-tick.countdown-final-tick {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* SnapBloom production usability layer: stable camera stage + interactive preview. */
+:root { --accent: #ff4f91; --accent-strong: #ed347e; }
+
+/* The settings drawer floats; it never takes width away from the camera/filmstrip. */
+@media (min-width: 901px) {
+  .editor-frame,
+  .editor-frame.has-open-panel {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    grid-template-rows: clamp(420px, 43vw, 570px) auto !important;
+    overflow: visible !important;
+  }
+  .editor-frame.has-open-panel > .custom-panel:not(.closed) {
+    position: absolute !important;
+    inset: 0 auto auto 92px !important;
+    z-index: 30 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: min(350px, calc(100% - 108px)) !important;
+    max-width: calc(100vw - 120px) !important;
+    height: min(500px, calc(100vh - 175px)) !important;
+    max-height: min(78vh, 500px) !important;
+    box-shadow: 0 20px 55px rgba(33, 24, 45, .18) !important;
+    border: 1px solid rgba(255,79,145,.2) !important;
+  }
+  .editor-frame.has-open-panel > .camera-stage,
+  .editor-frame.has-open-panel > #shotReview.shot-preview-panel {
+    grid-column: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .editor-frame.has-open-panel > .camera-stage .stage-placeholder {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    justify-content: center !important;
+  }
+}
+@media (max-width: 900px) {
+  .editor-frame,
+  .editor-frame.has-open-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+  }
+  .editor-frame > .tool-rail { grid-column: 1 !important; grid-row: 1 !important; }
+  .editor-frame > .custom-panel:not(.closed),
+  .editor-frame.has-open-panel > .custom-panel:not(.closed) {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: min(440px, 52vh) !important;
+    max-height: min(440px, 52vh) !important;
+    order: 0 !important;
+  }
+  .editor-frame > .camera-stage,
+  .editor-frame.has-open-panel > .camera-stage {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .editor-frame > #shotReview.shot-preview-panel,
+  .editor-frame.has-open-panel > #shotReview.shot-preview-panel {
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+  }
+  .editor-frame.has-open-panel > .camera-stage .stage-placeholder {
+    padding: 24px !important;
+    justify-content: center !important;
+  }
+}
+
+.live-frame-overlay[hidden] { display: none !important; }
+.live-frame-overlay {
+  position: absolute !important;
+  inset: clamp(16px, 3.2%, 32px) !important;
+  z-index: 6 !important;
+  display: block;
+  border: 2px solid color-mix(in srgb, var(--live-frame-accent, var(--accent)) 88%, white) !important;
+  border-radius: 18px !important;
+  pointer-events: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 0 34px rgba(255,255,255,.06), 0 0 0 1px rgba(10,20,40,.16) !important;
+  transition: border-color .25s ease, opacity .2s ease !important;
+}
+ .live-frame-art[hidden] { display: none !important; }
+.live-frame-art {
+  position: absolute;
+  inset: -1px;
+  display: block;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  object-fit: fill;
+  opacity: .82;
+  pointer-events: none;
+  user-select: none;
+}
+.live-frame-corner {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  border-color: #fff !important;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.75));
+}
+.live-frame-corner-tl { inset: -2px auto auto -2px; border-left: 4px solid; border-top: 4px solid; border-top-left-radius: 10px; }
+.live-frame-corner-tr { inset: -2px -2px auto auto; border-right: 4px solid; border-top: 4px solid; border-top-right-radius: 10px; }
+.live-frame-corner-bl { inset: auto auto -2px -2px; border-left: 4px solid; border-bottom: 4px solid; border-bottom-left-radius: 10px; }
+.live-frame-corner-br { inset: auto -2px -2px auto; border-right: 4px solid; border-bottom: 4px solid; border-bottom-right-radius: 10px; }
+.live-frame-label {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 999px;
+  background: rgba(26, 21, 31, .35);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  text-shadow: 0 1px 4px #0008;
+}
+
+.network-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #e5eaf1;
+  border-radius: 999px;
+  background: #fff;
+  color: #63728a;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.network-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #13a56b; box-shadow: 0 0 0 3px rgba(19,165,107,.1); }
+.network-status[data-state="offline"] { border-color: #ffd6e5; background: #fff6fa; color: #a9275a; }
+.network-status[data-state="offline"] .network-status-dot { background: #e84f85; box-shadow: 0 0 0 3px rgba(232,79,133,.12); }
+.kiosk-mode-btn { padding: 7px 11px !important; border: 1px solid #f2d9e3 !important; border-radius: 999px !important; background: #fff6fa !important; color: #b92e67 !important; font-size: 11px !important; font-weight: 800 !important; }
+.kiosk-mode-btn:hover { background: #ffeaf2 !important; }
+.kiosk-exit[hidden] { display: none !important; }
+.kiosk-exit {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  z-index: 10000;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #a9275a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+}
+body.kiosk-active { overflow: auto !important; background: #f7f7fb !important; }
+body.kiosk-active .topbar,
+body.kiosk-active .welcome-strip,
+body.kiosk-active .site-footer { display: none !important; }
+body.kiosk-active .studio-wrap { width: min(1600px, calc(100% - 32px)) !important; margin: 0 auto !important; }
+body.kiosk-active .editor-frame { margin-top: 10px !important; grid-template-rows: minmax(460px, 64vh) auto !important; }
+body.kiosk-active .result-section { margin-bottom: 24px !important; }
+
+.review-preview-stage { position: relative !important; overflow: auto !important; }
+.preview-drag-layer[hidden] { display: none !important; }
+.preview-drag-layer {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  overflow: visible;
+  touch-action: none;
+}
+.preview-draggable {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  max-width: 76%;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  color: #7d2850;
+  box-shadow: 0 5px 20px rgba(34,18,29,.18);
+  font-weight: 850;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transition: box-shadow .15s ease, background .15s ease;
+}
+.preview-draggable:hover,
+.preview-draggable:focus-visible { background: #fff; box-shadow: 0 7px 24px rgba(255,79,145,.26); }
+.preview-draggable:active,
+.preview-draggable.is-dragging { cursor: grabbing; box-shadow: 0 10px 28px rgba(28,18,28,.24); }
+.preview-draggable-sticker { width: 48px; height: 48px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.72); }
+.preview-draggable-sticker.is-disabled-sticker { border-style: dashed; opacity: .45; }
+.gallery-opt-in { display: inline-flex; align-items: center; gap: 8px; color: #82506a; font-size: 11px; font-weight: 700; }
+.gallery-opt-in input { accent-color: var(--accent); }
+.delivery-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 18px; }
+
+@media (max-width: 900px) {
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px !important; }
+  .network-status { order: 5; }
+  .kiosk-mode-btn { font-size: 10px !important; }
+  .live-frame-overlay { inset: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-frame-overlay, .preview-draggable { transition: none !important; }
+}
+
+
+/* Exact print-sheet preview: copied from the same canvas used by Print now. */
+.review-preview-modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+.review-preview-mode {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid #ead8e1;
+  border-radius: 999px;
+  color: #76566a;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.review-preview-mode:hover { border-color: #ff8fc2; color: #b52d6b; }
+.review-preview-mode.active {
+  color: #9f245b;
+  background: #fff0f6;
+  border-color: #ff75ad;
+  box-shadow: 0 3px 10px rgba(255,79,145,.12);
+}
+.review-preview-mode:disabled { opacity: .45; cursor: not-allowed; }
+.review-print-format-label {
+  margin-left: auto;
+  color: #8b7280;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: right;
+}
+#reviewActualPrintImage {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e5dbe1;
+  box-shadow: 0 10px 28px rgba(42,22,35,.18);
+}
+#reviewActualPrintImage[hidden] { display: none !important; }
+.review-preview-stage:has(#reviewActualPrintImage:not([hidden])) {
+  background: #f0edf0 !important;
+  background-image: none !important;
+}
+@media (max-width: 760px) {
+  .review-preview-modes { gap: 5px; }
+  .review-preview-mode { min-height: 31px; padding: 7px 9px; font-size: 10px; }
+  .review-print-format-label { width: 100%; margin: 2px 0 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-preview-mode { transition: none !important; }
+}
+
+/* SnapBloom: event-aware primary actions.
+   Use the active event's --accent for both the capture Start button and kiosk mode. */
+#primaryStartButton.start-session-btn,
+button.start-session-btn {
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 76%, white) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 84%, white) 0%,
+    var(--accent, #ff4f91) 54%,
+    color-mix(in srgb, var(--accent, #ff4f91) 78%, black) 100%
+  ) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    0 9px 25px color-mix(in srgb, var(--accent, #ff4f91) 30%, transparent) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+#primaryStartButton.start-session-btn:hover:not(:disabled),
+button.start-session-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 86%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.44),
+    0 13px 31px color-mix(in srgb, var(--accent, #ff4f91) 38%, transparent) !important;
+  filter: brightness(1.035) !important;
+  transform: translateY(-1px) !important;
+}
+#primaryStartButton.start-session-btn:active:not(:disabled),
+button.start-session-btn:active:not(:disabled) {
+  transform: translateY(0) scale(.985) !important;
+}
+#primaryStartButton.start-session-btn:focus-visible,
+button.start-session-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, #ff4f91) 52%, white) !important;
+  outline-offset: 3px !important;
+}
+
+/* Kiosk is a secondary action, so it keeps a white-glass surface with event tint. */
+.top-actions .kiosk-mode-btn,
+.kiosk-mode-btn {
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 31%, white) !important;
+  border-radius: 999px !important;
+  color: color-mix(in srgb, var(--accent, #ff4f91) 82%, #172b49) !important;
+  background: color-mix(in srgb, var(--accent, #ff4f91) 7%, white) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86) !important;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+.top-actions .kiosk-mode-btn:hover,
+.kiosk-mode-btn:hover {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 53%, white) !important;
+  color: color-mix(in srgb, var(--accent, #ff4f91) 92%, #172b49) !important;
+  background: color-mix(in srgb, var(--accent, #ff4f91) 13%, white) !important;
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--accent, #ff4f91) 13%, transparent) !important;
+  transform: translateY(-1px);
+}
+.top-actions .kiosk-mode-btn[aria-pressed="true"],
+.kiosk-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent, #ff4f91) !important;
+  color: #fff !important;
+  background: var(--accent, #ff4f91) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent, #ff4f91) 24%, transparent) !important;
+}
+.top-actions .kiosk-mode-btn:focus-visible,
+.kiosk-mode-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, #ff4f91) 48%, white) !important;
+  outline-offset: 3px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #primaryStartButton.start-session-btn,
+  button.start-session-btn,
+  .kiosk-mode-btn {
+    transition: none !important;
+  }
+}
+
+
+/* SnapBloom — white glass lighting override
+   Append this file after all existing photobooth CSS/lighting overrides.
+   White/pearl light is restricted to the startup placeholder. */
+
+#cameraPlaceholder.stage-placeholder {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(255,255,255,.105) 0%, rgba(255,255,255,.035) 34%, transparent 67%),
+    linear-gradient(145deg, rgba(255,255,255,.035), transparent 48%, rgba(255,255,255,.045)) !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#cameraPlaceholder.stage-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: -35% !important;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 48%;
+  background:
+    radial-gradient(ellipse at 19% 42%, rgba(255,255,255,.29) 0%, rgba(255,255,255,.105) 20%, transparent 48%),
+    radial-gradient(ellipse at 77% 21%, rgba(239,247,255,.23) 0%, rgba(239,247,255,.07) 24%, transparent 52%),
+    radial-gradient(ellipse at 70% 80%, rgba(255,255,255,.16) 0%, rgba(255,255,255,.045) 22%, transparent 49%),
+    radial-gradient(ellipse at 38% 76%, rgba(220,231,245,.12) 0%, transparent 43%);
+  background-size: 120% 120%, 125% 125%, 118% 118%, 115% 115%;
+  background-position: 0% 45%, 100% 0%, 100% 100%, 0% 100%;
+  filter: blur(34px);
+  opacity: .72;
+  mix-blend-mode: screen;
+  animation: snapbloom-white-ambient 27s cubic-bezier(.45, 0, .25, 1) infinite alternate;
+}
+
+#cameraPlaceholder.stage-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: -8% !important;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(112deg,
+      transparent 9%,
+      rgba(255,255,255,.012) 25%,
+      rgba(255,255,255,.10) 37%,
+      rgba(255,255,255,.045) 43%,
+      rgba(255,255,255,.012) 49%,
+      transparent 65%),
+    radial-gradient(ellipse at 82% 84%, rgba(255,255,255,.105) 0%, transparent 57%),
+    radial-gradient(ellipse at 12% 12%, rgba(244,249,255,.09) 0%, transparent 54%);
+  background-size: 280% 100%, 150% 150%, 145% 145%;
+  background-position: 135% 0, 100% 100%, 0 0;
+  opacity: .42;
+  mix-blend-mode: screen;
+  animation: snapbloom-white-sheen 19s ease-in-out infinite;
+}
+
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* White frosted-glass camera tile */
+#cameraPlaceholder .camera-emoji {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.56) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.09)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.54),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    0 14px 34px rgba(2,10,23,.20),
+    0 0 24px rgba(255,255,255,.075) !important;
+  animation: snapbloom-white-glass-breathe 7s ease-in-out infinite !important;
+}
+
+/* Milky glass status pill. Dark text maintains contrast against the pale glass. */
+.camera-stage .stage-info {
+  border: 1px solid rgba(255,255,255,.48) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(245,249,255,.66)) !important;
+  color: #203047 !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    0 8px 24px rgba(4,13,28,.12) !important;
+}
+
+#cameraStatus { color: #203047 !important; }
+
+@keyframes snapbloom-white-ambient {
+  0% { transform: translate3d(-2.5%, -1.2%, 0) rotate(-2deg) scale(.99); opacity: .58; }
+  38% { transform: translate3d(1.2%, 1.5%, 0) rotate(1deg) scale(1.035); opacity: .78; }
+  72% { transform: translate3d(2.8%, -1%, 0) rotate(2.5deg) scale(1.07); opacity: .68; }
+  100% { transform: translate3d(-1.3%, 2.1%, 0) rotate(-1deg) scale(1.025); opacity: .82; }
+}
+
+@keyframes snapbloom-white-sheen {
+  0%, 100% { background-position: 135% 0, 100% 100%, 0 0; opacity: .26; }
+  42% { background-position: 35% 0, 64% 70%, 22% 12%; opacity: .43; }
+  74% { background-position: -35% 0, 15% 20%, 70% 35%; opacity: .34; }
+}
+
+@keyframes snapbloom-white-glass-breathe {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(255,255,255,.08), 0 14px 34px rgba(2,10,23,.20), 0 0 20px rgba(255,255,255,.055);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.62), inset 0 -1px 0 rgba(255,255,255,.12), 0 16px 36px rgba(2,10,23,.22), 0 0 30px rgba(255,255,255,.13);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::before,
+  #cameraPlaceholder.stage-placeholder::after,
+  #cameraPlaceholder .camera-emoji {
+    animation: none !important;
+  }
+}
+
+
+/* SnapBloom: event-aware Start button and white-glass lighting.
+   Append AFTER existing photobooth styles. The Blade body already exposes
+   the event's configured theme_color as --accent. */
+
+/* The Start button follows the current event accent instead of a fixed pink. */
+.start-session-btn,
+#primaryStartButton {
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 68%, white) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 82%, white) 0%,
+    var(--accent, #ff4f91) 55%,
+    color-mix(in srgb, var(--accent, #ff4f91) 86%, black) 100%
+  ) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    0 10px 28px color-mix(in srgb, var(--accent, #ff4f91) 34%, transparent) !important;
+  transition:
+    transform .22s cubic-bezier(.2,.8,.2,1),
+    box-shadow .22s ease,
+    filter .22s ease !important;
+}
+
+.start-session-btn:hover:not(:disabled),
+#primaryStartButton:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 78%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 14px 34px color-mix(in srgb, var(--accent, #ff4f91) 43%, transparent) !important;
+  filter: brightness(1.035) !important;
+  transform: translateY(-2px) !important;
+}
+
+.start-session-btn:active:not(:disabled),
+#primaryStartButton:active:not(:disabled) {
+  transform: translateY(0) scale(.985) !important;
+}
+
+.start-session-btn:focus-visible,
+#primaryStartButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent, #ff4f91) 44%, white) !important;
+  outline-offset: 3px !important;
+}
+
+/* Keep the frosted glass pearly-white, with a restrained event-colored halo. */
+#cameraPlaceholder .camera-emoji {
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 34%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    0 14px 34px rgba(2,10,23,.2),
+    0 0 24px color-mix(in srgb, var(--accent, #ff4f91) 20%, transparent) !important;
+}
+
+/* Preserve the white-glass sheen while tinting the ambient light per event. */
+#cameraPlaceholder.stage-placeholder::before {
+  background:
+    radial-gradient(ellipse at 19% 42%, color-mix(in srgb, var(--accent, #ff4f91) 34%, transparent) 0%, transparent 48%),
+    radial-gradient(ellipse at 77% 21%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 24%, transparent 52%),
+    radial-gradient(ellipse at 70% 80%, color-mix(in srgb, var(--accent, #ff4f91) 23%, transparent) 0%, transparent 49%),
+    radial-gradient(ellipse at 38% 76%, rgba(220,231,245,.12) 0%, transparent 43%) !important;
+  background-size: 120% 120%, 125% 125%, 118% 118%, 115% 115% !important;
+  background-position: 0% 45%, 100% 0%, 100% 100%, 0% 100% !important;
+}
+
+#cameraPlaceholder.stage-placeholder::after {
+  background:
+    linear-gradient(112deg,
+      transparent 9%,
+      rgba(255,255,255,.012) 25%,
+      rgba(255,255,255,.10) 37%,
+      rgba(255,255,255,.045) 43%,
+      rgba(255,255,255,.012) 49%,
+      transparent 65%),
+    radial-gradient(ellipse at 82% 84%, color-mix(in srgb, var(--accent, #ff4f91) 20%, transparent) 0%, transparent 57%),
+    radial-gradient(ellipse at 12% 12%, rgba(244,249,255,.10) 0%, transparent 54%) !important;
+  background-size: 280% 100%, 150% 150%, 145% 145% !important;
+  background-position: 135% 0, 100% 100%, 0 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-session-btn,
+  #primaryStartButton {
+    transition: none !important;
+  }
+}
+
+
+/* SnapBloom: soften the hard horizontal edge at the camera/footer transition.
+   Append this file's contents to the END of public/css/photobooth-enterprise.css. */
+
+.editor-frame > .camera-stage .stage-footer,
+.editor-frame.has-open-panel > .camera-stage .stage-footer {
+  border-top: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 35, 0) 0%,
+    rgba(8, 19, 35, 0.06) 13%,
+    rgba(8, 19, 35, 0.18) 31%,
+    rgba(8, 19, 35, 0.42) 58%,
+    rgba(6, 15, 29, 0.82) 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Continue the camera's natural fade beneath the footer, without a hard seam. */
+.editor-frame > .camera-stage .stage-dim,
+.editor-frame.has-open-panel > .camera-stage .stage-dim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 18, 35, 0.03) 0%,
+    transparent 28%,
+    transparent 57%,
+    rgba(7, 18, 35, 0.12) 73%,
+    rgba(7, 18, 35, 0.30) 100%
+  ) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* SnapBloom print intro: a polished paper-emergence animation for Customize > Actual print. */
+#reviewActualPrintImage.print-sheet-intro {
+  transform-origin: top center;
+  will-change: transform, opacity, filter;
+  animation: snapbloom-print-sheet-intro 980ms cubic-bezier(.2, .76, .24, 1) both;
+}
+.review-preview-stage.print-intro-active::after {
+  content: "";
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  left: 7%;
+  right: 7%;
+  top: 3%;
+  height: 3px;
+  border-radius: 999px;
+  opacity: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent, #ff4f91) 48%, white) 26%,
+    rgba(255,255,255,.98) 50%,
+    color-mix(in srgb, var(--accent, #ff4f91) 48%, white) 74%,
+    transparent 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent, #ff4f91) 38%, transparent),
+              0 0 24px rgba(255,255,255,.32);
+  animation: snapbloom-print-head-sweep 820ms cubic-bezier(.25, .7, .35, 1) both;
+}
+@keyframes snapbloom-print-sheet-intro {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(.94) rotateX(-2deg);
+    filter: drop-shadow(0 0 0 color-mix(in srgb, var(--accent, #ff4f91) 0%, transparent));
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.008) rotateX(0);
+    filter: drop-shadow(0 13px 22px color-mix(in srgb, var(--accent, #ff4f91) 22%, transparent));
+  }
+  78% { transform: translateY(-2px) scale(.999); }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--accent, #ff4f91) 16%, transparent));
+  }
+}
+@keyframes snapbloom-print-head-sweep {
+  0% { top: 3%; opacity: 0; transform: scaleX(.74); }
+  15% { opacity: .96; }
+  82% { opacity: .72; }
+  100% { top: 97%; opacity: 0; transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reviewActualPrintImage.print-sheet-intro,
+  .review-preview-stage.print-intro-active::after {
+    animation: none !important;
+  }
+}
+/* SnapBloom — subtle event-themed light sweep for Actual print + print actions.
+   Append this override to the END of public/css/photobooth-enterprise.css. */
+
+#reviewPrintViewButton,
+#reviewPrintButton,
+#printNowButton,
+#downloadPrintSheet {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  --button-light-color: var(--accent, #ff4f91);
+}
+
+/* The selected Actual print tab follows the event theme. */
+#reviewPrintViewButton.active {
+  color: #fff !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 82%, white) 0%,
+    var(--accent, #ff4f91) 56%,
+    color-mix(in srgb, var(--accent, #ff4f91) 84%, black) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--accent, #ff4f91) 72%, white) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    0 4px 14px color-mix(in srgb, var(--accent, #ff4f91) 22%, transparent) !important;
+}
+
+#reviewPrintViewButton::after,
+#reviewPrintButton::after,
+#printNowButton::after,
+#downloadPrintSheet::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -45%;
+  bottom: -45%;
+  left: -75%;
+  width: 44%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,.08) 24%,
+    rgba(255,255,255,.58) 48%,
+    rgba(255,255,255,.16) 70%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  animation: snapbloom-button-light-sweep 4.8s cubic-bezier(.22,.66,.27,1) infinite;
+}
+
+/* Keep the animation gentle until the user interacts; hover gives a quicker sweep. */
+#reviewPrintViewButton:hover::after,
+#reviewPrintButton:hover::after,
+#printNowButton:hover::after,
+#downloadPrintSheet:hover::after,
+#reviewPrintViewButton:focus-visible::after,
+#reviewPrintButton:focus-visible::after,
+#printNowButton:focus-visible::after,
+#downloadPrintSheet:focus-visible::after {
+  animation-duration: 1.05s;
+  opacity: .85;
+}
+
+#reviewPrintViewButton:disabled::after,
+#reviewPrintButton:disabled::after,
+#printNowButton:disabled::after,
+#downloadPrintSheet:disabled::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes snapbloom-button-light-sweep {
+  0%, 10% { left: -75%; opacity: 0; }
+  20% { opacity: .48; }
+  45% { opacity: .68; }
+  68% { opacity: .12; }
+  82%, 100% { left: 145%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #reviewPrintViewButton::after,
+  #reviewPrintButton::after,
+  #printNowButton::after,
+  #downloadPrintSheet::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
+/* The animated lights live only in the empty/startup placeholder. Once the
+   camera is ready, the placeholder is hidden and nothing is laid over video. */
+#cameraPlaceholder.stage-placeholder {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(34, 63, 99, .42), transparent 48%),
+    linear-gradient(135deg, #172941 0%, #15243b 47%, #0a1425 100%) !important;
+}
+
+#cameraPlaceholder.stage-placeholder::before,
+#cameraPlaceholder.stage-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 42%;
+  will-change: transform, background-position, opacity;
+}
+
+#cameraPlaceholder.stage-placeholder::before {
+  background:
+    radial-gradient(ellipse at 24% 38%, rgba(255, 79, 145, .24) 0%, rgba(255,79,145,0) 38%),
+    radial-gradient(ellipse at 78% 34%, rgba(81, 160, 255, .22) 0%, rgba(81,160,255,0) 39%),
+    radial-gradient(ellipse at 62% 78%, rgba(126, 104, 255, .16) 0%, rgba(126,104,255,0) 35%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.075) 0%, transparent 55%);
+  filter: blur(28px);
+  opacity: .9;
+  transform: translate3d(-2%, 0, 0) scale(1);
+  animation: snapbloom-glass-drift 19s ease-in-out infinite alternate;
+}
+
+#cameraPlaceholder.stage-placeholder::after {
+  inset: -5%;
+  border-radius: 0;
+  background:
+    linear-gradient(118deg, transparent 18%, rgba(255,255,255,.015) 35%, rgba(255,255,255,.085) 45%, rgba(255,255,255,.018) 53%, transparent 72%),
+    repeating-linear-gradient(125deg, rgba(255,255,255,.018) 0 1px, transparent 1px 78px);
+  background-size: 220% 100%, 100% 100%;
+  opacity: .5;
+  animation: snapbloom-glass-sheen 16s ease-in-out infinite;
+}
+
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.camera-emoji {
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.055)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.23),
+    inset 0 -1px 0 rgba(255,255,255,.035),
+    0 12px 30px rgba(3,11,25,.18) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  animation: snapbloom-icon-float 5.5s ease-in-out infinite;
+}
+
+.stage-info {
+  border: 1px solid rgba(255,255,255,.2) !important;
+  background: rgba(13, 27, 47, .48) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 22px rgba(0,0,0,.1) !important;
+  backdrop-filter: blur(18px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+}
+
+.stage-footer {
+  border-top: 1px solid rgba(255,255,255,.09) !important;
+  background: linear-gradient(0deg, rgba(6,15,29,.82), rgba(8,19,35,.38) 68%, transparent) !important;
+  backdrop-filter: blur(12px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(115%) !important;
+}
+
+.start-session-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(255,255,255,.3) !important;
+  background: linear-gradient(135deg, rgba(255,105,163,.96), rgba(255,61,137,.9)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.3),
+    0 10px 28px rgba(255,79,145,.26) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease !important;
+}
+
+.start-session-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 12%, rgba(255,255,255,.27) 43%, transparent 66%);
+  transform: translateX(-130%);
+  transition: transform .62s cubic-bezier(.2,.8,.2,1);
+}
+
+.start-session-btn:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.035) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 14px 32px rgba(255,79,145,.34) !important;
+}
+.start-session-btn:hover:not(:disabled)::before { transform: translateX(130%); }
+.start-session-btn:active:not(:disabled) { transform: translateY(0) scale(.985) !important; }
+
+@keyframes snapbloom-glass-drift {
+  0%   { transform: translate3d(-3%, -1.5%, 0) rotate(-2deg) scale(1); }
+  50%  { transform: translate3d(2.5%, 1%, 0) rotate(2deg) scale(1.055); }
+  100% { transform: translate3d(-1%, 3%, 0) rotate(-1deg) scale(1.025); }
+}
+
+@keyframes snapbloom-glass-sheen {
+  0%, 100% { background-position: 100% 0, 0 0; opacity: .28; }
+  50% { background-position: 0 0, 0 0; opacity: .58; }
+}
+
+@keyframes snapbloom-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::before,
+  #cameraPlaceholder.stage-placeholder::after,
+  .camera-emoji { animation: none !important; }
+  .start-session-btn,
+  .start-session-btn::before { transition: none !important; }
+}
+/* SnapBloom: soften the hard horizontal edge at the camera/footer transition. */
+
+.editor-frame > .camera-stage .stage-footer,
+.editor-frame.has-open-panel > .camera-stage .stage-footer {
+  border-top: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 35, 0) 0%,
+    rgba(8, 19, 35, 0.06) 13%,
+    rgba(8, 19, 35, 0.18) 31%,
+    rgba(8, 19, 35, 0.42) 58%,
+    rgba(6, 15, 29, 0.82) 100%
+  ) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Continue the camera's natural fade beneath the footer, without a hard seam. */
+.editor-frame > .camera-stage .stage-dim,
+.editor-frame.has-open-panel > .camera-stage .stage-dim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 18, 35, 0.03) 0%,
+    transparent 28%,
+    transparent 57%,
+    rgba(7, 18, 35, 0.12) 73%,
+    rgba(7, 18, 35, 0.30) 100%
+  ) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* SnapBloom — cinematic loading glare for the startup/background lights.
+   Append this file AFTER photobooth-enterprise.css and the previous light overrides.
+   The effect is restricted to the startup placeholder; it does not cover live video. */
+
+#cameraPlaceholder.stage-placeholder {
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: #101d31 !important;
+}
+
+/* A moving lens-glare pass: narrow pearl highlight + soft bloom + event-colored halo. */
+#cameraPlaceholder.stage-placeholder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -10% !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border-radius: 0 !important;
+  background-image:
+    linear-gradient(112deg,
+      transparent 0%,
+      rgba(255,255,255,0) 31%,
+      rgba(255,255,255,.045) 39%,
+      rgba(255,255,255,.22) 44%,
+      rgba(255,255,255,.86) 47%,
+      rgba(255,255,255,.28) 49%,
+      rgba(255,255,255,.055) 54%,
+      transparent 64%),
+    radial-gradient(ellipse at center,
+      rgba(255,255,255,.78) 0%,
+      rgba(255,255,255,.27) 12%,
+      rgba(255,255,255,.07) 30%,
+      transparent 68%),
+    radial-gradient(ellipse at center,
+      color-mix(in srgb, var(--accent, #ff4f91) 35%, transparent) 0%,
+      color-mix(in srgb, var(--accent, #ff4f91) 13%, transparent) 36%,
+      transparent 72%),
+    linear-gradient(112deg,
+      transparent 22%,
+      rgba(255,255,255,.025) 42%,
+      rgba(255,255,255,.12) 48%,
+      rgba(255,255,255,.025) 54%,
+      transparent 74%);
+  background-repeat: no-repeat;
+  background-size: 330% 100%, 22% 58%, 38% 90%, 260% 100%;
+  background-position: 155% 0, 125% 50%, 120% 52%, 145% 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: blur(.25px);
+  transform: translate3d(0, 0, 0) skewX(-4deg);
+  transform-origin: center;
+  will-change: background-position, opacity, transform;
+  animation: snapbloom-lens-glare-loading 7.8s cubic-bezier(.42, 0, .24, 1) infinite !important;
+}
+
+/* Keep startup copy/icons above the moving glare. */
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@keyframes snapbloom-lens-glare-loading {
+  0%, 12% {
+    background-position: 155% 0, 125% 50%, 120% 52%, 145% 0;
+    opacity: 0;
+    transform: translate3d(0, 0, 0) skewX(-4deg) scale(1.015);
+  }
+  22% {
+    opacity: .26;
+  }
+  37% {
+    background-position: 85% 0, 85% 49%, 83% 50%, 80% 0;
+    opacity: .72;
+    transform: translate3d(-.3%, 0, 0) skewX(-2deg) scale(1.01);
+  }
+  51% {
+    background-position: 28% 0, 42% 48%, 38% 48%, 18% 0;
+    opacity: .48;
+    transform: translate3d(.2%, 0, 0) skewX(1deg) scale(1);
+  }
+  67% {
+    background-position: -65% 0, -18% 47%, -22% 45%, -72% 0;
+    opacity: .08;
+    transform: translate3d(.6%, 0, 0) skewX(3deg) scale(.995);
+  }
+  68%, 100% {
+    background-position: -75% 0, -30% 47%, -34% 45%, -82% 0;
+    opacity: 0;
+    transform: translate3d(.6%, 0, 0) skewX(3deg) scale(.995);
+  }
+}
+
+/* Respect reduced motion; retain a faint static pearl highlight instead. */
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::after {
+    animation: none !important;
+    background-position: 50% 0, 50% 50%, 50% 52%, 50% 0;
+    opacity: .16;
+    will-change: auto;
+    transform: none;
+  }
+}
+
+
+
+/* SnapBloom — light camera-stage refresh
+   Keeps the live camera image untouched while making the idle camera UI bright,
+   welcoming, and readable. */
+#cameraPlaceholder.stage-placeholder {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(255, 218, 232, .72) 0%, rgba(255, 218, 232, 0) 45%),
+    radial-gradient(ellipse at 82% 24%, rgba(218, 232, 255, .82) 0%, rgba(218, 232, 255, 0) 48%),
+    radial-gradient(ellipse at 62% 88%, rgba(239, 224, 255, .72) 0%, rgba(239, 224, 255, 0) 44%),
+    linear-gradient(135deg, #fff9fc 0%, #f5f8ff 52%, #fff7fb 100%) !important;
+  background-color: #f8f7fc !important;
+}
+
+#cameraPlaceholder.stage-placeholder::before {
+  background:
+    radial-gradient(ellipse at 20% 38%, rgba(255, 160, 195, .22) 0%, rgba(255, 160, 195, 0) 44%),
+    radial-gradient(ellipse at 78% 30%, rgba(140, 184, 255, .20) 0%, rgba(140, 184, 255, 0) 46%),
+    radial-gradient(ellipse at 62% 78%, rgba(199, 164, 255, .17) 0%, rgba(199, 164, 255, 0) 42%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, .30) 0%, transparent 58%) !important;
+  opacity: .78 !important;
+  mix-blend-mode: normal !important;
+  filter: blur(32px) saturate(112%) !important;
+}
+
+#cameraPlaceholder.stage-placeholder::after {
+  background-image:
+    linear-gradient(112deg,
+      transparent 15%,
+      rgba(255,255,255,.05) 31%,
+      rgba(255,255,255,.33) 44%,
+      rgba(255,255,255,.12) 49%,
+      transparent 66%),
+    radial-gradient(ellipse at 82% 82%, rgba(255, 205, 226, .18) 0%, transparent 58%),
+    radial-gradient(ellipse at 12% 12%, rgba(208, 226, 255, .24) 0%, transparent 54%),
+    repeating-linear-gradient(125deg, rgba(255,255,255,.10) 0 1px, transparent 1px 92px) !important;
+  background-size: 280% 100%, 150% 150%, 145% 145%, 100% 100% !important;
+  mix-blend-mode: screen !important;
+}
+
+#cameraPlaceholder.stage-placeholder strong {
+  color: #28354b !important;
+  text-shadow: none !important;
+}
+
+#cameraPlaceholder.stage-placeholder small {
+  color: #5b6679 !important;
+  text-shadow: none !important;
+}
+
+#cameraPlaceholder .camera-emoji {
+  border: 1px solid rgba(255,255,255,.92) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,247,252,.72)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    0 12px 30px rgba(91, 103, 145, .13),
+    0 0 24px rgba(255, 158, 198, .13) !important;
+}
+
+.camera-stage .stage-info,
+.stage-info {
+  border: 1px solid rgba(255,255,255,.95) !important;
+  background: rgba(255,255,255,.88) !important;
+  color: #344157 !important;
+  box-shadow: 0 8px 22px rgba(74, 86, 120, .10), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+
+#cameraStatus { color: #344157 !important; }
+
+.editor-frame > .camera-stage .stage-footer,
+.editor-frame.has-open-panel > .camera-stage .stage-footer {
+  border: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.stage-kicker { color: #7a6c87 !important; }
+.stage-footer strong { color: #28354b !important; text-shadow: none !important; }
+.stage-footer small,
+.stage-footer .start-session-note { color: #687286 !important; text-shadow: none !important; }
+
+.editor-frame > .camera-stage .stage-dim,
+.editor-frame.has-open-panel > .camera-stage .stage-dim {
+  background: linear-gradient(180deg, transparent 0%, transparent 66%, rgba(255,255,255,.025) 100%) !important;
+}
+
+
+/* Final camera footer fix: transparent live view in both idle and active capture states.
+   The ID in :has() intentionally outranks earlier idle-state styles. */
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer,
+body .editor-frame.has-open-panel > .camera-stage:has(#cameraPlaceholder) .stage-footer,
+body .editor-frame > .camera-stage .stage-footer,
+body .editor-frame.has-open-panel > .camera-stage .stage-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #fff !important;
+}
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer::before,
+body .editor-frame > .camera-stage:has(#cameraPlaceholder) .stage-footer::after,
+body .editor-frame > .camera-stage .stage-footer::before,
+body .editor-frame > .camera-stage .stage-footer::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+body .editor-frame > .camera-stage .stage-footer .stage-kicker,
+body .editor-frame > .camera-stage .stage-footer strong,
+body .editor-frame > .camera-stage .stage-footer small,
+body .editor-frame > .camera-stage .stage-footer .start-session-note {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.72), 0 0 10px rgba(0,0,0,.44) !important;
+}
+body .editor-frame > .camera-stage .stage-dim,
+body .editor-frame.has-open-panel > .camera-stage .stage-dim {
+  background: transparent !important;
+}
+
+/* Kiosk experience: remove host-facing distractions and make touch controls easier to use. */
+body.kiosk-active { overflow: hidden; background: var(--page-bg, #f4f6fb); }
+body.kiosk-active .topbar { position: sticky; top: 0; z-index: 1000; padding: 12px clamp(16px, 3vw, 42px); }
+body.kiosk-active .top-actions > a,
+body.kiosk-active .top-actions .network-status { display: none !important; }
+body.kiosk-active .top-actions { margin-left: auto; }
+body.kiosk-active .kiosk-mode-btn { min-height: 48px !important; padding: 12px 18px !important; font-size: 14px !important; }
+body.kiosk-active .welcome-strip { padding: clamp(12px, 2vh, 24px) clamp(18px, 4vw, 56px); }
+body.kiosk-active .welcome-strip h1 { font-size: clamp(28px, 3vw, 46px); }
+body.kiosk-active .welcome-stickers,
+body.kiosk-active .welcome-art { max-height: 110px; }
+body.kiosk-active .studio-wrap { width: min(1600px, 100%); margin-inline: auto; padding: 0 clamp(12px, 2vw, 28px) 24px; }
+body.kiosk-active .editor-frame { min-height: calc(100vh - 190px); }
+body.kiosk-active .tool-btn { min-width: 76px; min-height: 76px; font-size: 13px; }
+body.kiosk-active .tool-btn svg { width: 28px; height: 28px; }
+body.kiosk-active button,
+body.kiosk-active select,
+body.kiosk-active input[type="button"] { touch-action: manipulation; }
+body.kiosk-active .primary-btn,
+body.kiosk-active .secondary-btn,
+body.kiosk-active .start-session-btn { min-height: 54px; font-size: 16px; }
+body.kiosk-active .kiosk-exit { position: fixed; right: 18px; bottom: 18px; z-index: 2000; min-height: 48px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: rgba(26,34,52,.92); color: #fff; font: inherit; font-weight: 800; box-shadow: 0 8px 28px rgba(20,25,40,.22); cursor: pointer; }
+body.kiosk-active :focus-visible { outline: 3px solid #2878ff !important; outline-offset: 3px; }
+@media (max-width: 760px) {
+  body.kiosk-active .brand { display: none; }
+  body.kiosk-active .topbar { gap: 10px; }
+  body.kiosk-active .top-event { min-width: 0; }
+  body.kiosk-active .top-event strong { font-size: 14px; }
+  body.kiosk-active .welcome-strip { display: block; }
+  body.kiosk-active .welcome-strip > div > p:not(.eyebrow) { font-size: 14px; }
+  body.kiosk-active .editor-frame { min-height: calc(100vh - 220px); }
+  body.kiosk-active .kiosk-exit { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kiosk-active *, body.kiosk-active *::before, body.kiosk-active *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+
+/* Organizer access and guest-facing live preview screen. */
+.guest-preview-btn {
+  padding: 8px 12px !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, white) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--accent) 8%, white) !important;
+  color: var(--accent) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+.guest-preview-btn:hover { background: color-mix(in srgb, var(--accent) 14%, white) !important; }
+.organizer-panel-link { font-weight: 800 !important; white-space: nowrap; }
+.guest-preview-hud[hidden] { display: none !important; }
+.guest-preview-hud { display: none; }
+
+/* The kiosk exit is intentionally an unobtrusive icon, not a large pill. */
+body.kiosk-active .kiosk-exit {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  top: auto !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  border-radius: 50% !important;
+  background: rgba(20, 27, 43, .72) !important;
+  color: #fff !important;
+  font-size: 21px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.16) !important;
+  backdrop-filter: blur(10px);
+}
+body.kiosk-active .kiosk-exit:hover { background: rgba(20,27,43,.92) !important; transform: scale(1.04); }
+
+/* Guest view uses the existing camera stream and capture button, but hides the editing controls. */
+body.guest-preview-active {
+  overflow: hidden !important;
+  min-height: 100vh;
+  background: #11131a !important;
+}
+body.guest-preview-active .topbar,
+body.guest-preview-active .welcome-strip,
+body.guest-preview-active .site-footer,
+body.guest-preview-active .tool-rail,
+body.guest-preview-active .custom-panel,
+body.guest-preview-active #shotReview,
+body.guest-preview-active #resultSection { display: none !important; }
+body.guest-preview-active .studio-wrap {
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.guest-preview-active .editor-frame {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.guest-preview-active .camera-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 500 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #11131a !important;
+  box-shadow: none !important;
+}
+body.guest-preview-active .camera-stage > #cameraVideo,
+body.guest-preview-active .camera-stage > #aiCanvas {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+body.guest-preview-active .camera-stage .stage-dim { background: linear-gradient(180deg, rgba(8,12,20,.5), transparent 27%, transparent 58%, rgba(8,12,20,.58)) !important; }
+body.guest-preview-active .camera-stage .stage-info { display: none !important; }
+body.guest-preview-active .camera-fullscreen-toggle { display: none !important; }
+body.guest-preview-active .guest-preview-hud {
+  position: absolute;
+  z-index: 30;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 124px;
+  padding: clamp(18px, 3vw, 38px) clamp(18px, 4vw, 56px) 26px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(12,17,27,.78), rgba(12,17,27,.34) 72%, transparent);
+  pointer-events: none;
+}
+body.guest-preview-active .guest-preview-branding,
+body.guest-preview-active .guest-preview-status-group { min-width: 0; pointer-events: auto; }
+body.guest-preview-active .guest-preview-branding { display: grid; gap: 7px; max-width: min(64vw, 740px); }
+body.guest-preview-active .guest-preview-eyebrow { color: #ffd8e8; font-size: 10px; font-weight: 850; letter-spacing: .18em; }
+body.guest-preview-active #guestPreviewTitle { color: #fff; font-size: clamp(21px, 3.2vw, 42px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(0,0,0,.28); }
+body.guest-preview-active .guest-preview-branding small { color: rgba(255,255,255,.82); font-size: clamp(12px, 1.3vw, 16px); }
+body.guest-preview-active .guest-preview-status-group { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+body.guest-preview-active .guest-live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(20,28,42,.36); color: #fff; font-size: 10px; font-weight: 850; letter-spacing: .1em; white-space: nowrap; }
+body.guest-preview-active .guest-live-pill i { width: 7px; height: 7px; border-radius: 50%; background: #65e4a4; box-shadow: 0 0 0 4px rgba(101,228,164,.16); }
+body.guest-preview-active .guest-preview-back { min-height: 34px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(20,28,42,.42); color: #fff; font-size: 11px; font-weight: 750; cursor: pointer; }
+body.guest-preview-active .guest-preview-back:hover { background: rgba(20,28,42,.75); }
+body.guest-preview-active .guest-preview-progress { position: absolute; z-index: 30; top: 145px; right: clamp(18px, 4vw, 56px); width: clamp(180px, 19vw, 270px); padding: 13px 15px; border: 1px solid rgba(255,255,255,.24); border-radius: 15px; background: rgba(14,20,31,.45); backdrop-filter: blur(14px); color: #fff; }
+body.guest-preview-active .guest-preview-progress > span { display: block; margin-bottom: 5px; color: rgba(255,255,255,.72); font-size: 9px; font-weight: 850; letter-spacing: .16em; }
+body.guest-preview-active .guest-preview-progress > strong { display: block; font-size: 14px; font-weight: 800; }
+.guest-progress-track { height: 5px; margin-top: 10px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.24); }
+.guest-progress-track > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent, #ff4f91); transition: width .2s ease; }
+body.guest-preview-active .camera-stage .stage-footer {
+  position: absolute !important;
+  z-index: 25 !important;
+  inset: auto clamp(16px, 4vw, 56px) clamp(18px, 3vh, 34px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  margin: 0 !important;
+  padding: 20px 22px !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 22px !important;
+  background: rgba(18,23,35,.68) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.17) !important;
+  backdrop-filter: blur(18px);
+}
+body.guest-preview-active .camera-stage .stage-footer > div:first-child { display: grid; gap: 5px; min-width: 0; }
+body.guest-preview-active .camera-stage .stage-footer .stage-kicker { color: #ffd8e8 !important; font-size: 9px !important; letter-spacing: .17em !important; }
+body.guest-preview-active .camera-stage .stage-footer strong { color: #fff !important; font-size: clamp(16px, 2.2vw, 26px) !important; line-height: 1.15; }
+body.guest-preview-active .camera-stage .stage-footer small { color: rgba(255,255,255,.76) !important; font-size: 12px !important; }
+body.guest-preview-active .camera-stage .stage-footer .stage-controls { display: flex; align-items: center; flex-direction: column; gap: 7px; flex-shrink: 0; }
+body.guest-preview-active #primaryStartButton { min-width: clamp(190px, 23vw, 280px) !important; min-height: 66px !important; padding: 15px 24px !important; border: 0 !important; border-radius: 16px !important; color: #fff !important; font-size: clamp(17px, 1.7vw, 22px) !important; font-weight: 850 !important; box-shadow: 0 9px 30px color-mix(in srgb, var(--accent) 28%, transparent) !important; }
+body.guest-preview-active .camera-stage .stage-footer .start-session-note { max-width: 280px; text-align: center; font-size: 10px !important; }
+body.guest-preview-active .countdown { z-index: 40 !important; }
+body.guest-preview-active .kiosk-exit { z-index: 60 !important; }
+body.guest-preview-active :focus-visible { outline-color: #fff !important; outline-offset: 4px; }
+@media (max-width: 680px) {
+  body.guest-preview-active .guest-preview-hud { gap: 10px; min-height: 110px; padding: 17px 14px 24px; }
+  body.guest-preview-active .guest-preview-branding { max-width: 70%; gap: 5px; }
+  body.guest-preview-active .guest-preview-eyebrow { font-size: 8px; }
+  body.guest-preview-active .guest-preview-branding small { max-width: 260px; font-size: 11px; }
+  body.guest-preview-active .guest-preview-status-group { gap: 6px; }
+  body.guest-preview-active .guest-live-pill { padding: 7px 9px; font-size: 8px; }
+  body.guest-preview-active .guest-preview-back { min-height: 30px; padding: 6px 8px; font-size: 10px; }
+  body.guest-preview-active .guest-preview-progress { top: 123px; right: 14px; width: 160px; padding: 10px 12px; }
+  body.guest-preview-active .camera-stage .stage-footer { inset: auto 12px 14px !important; align-items: stretch !important; flex-direction: column !important; gap: 13px !important; padding: 15px !important; border-radius: 18px !important; }
+  body.guest-preview-active .camera-stage .stage-footer > div:first-child { text-align: center; }
+  body.guest-preview-active .camera-stage .stage-footer .stage-controls { width: 100%; }
+  body.guest-preview-active #primaryStartButton { width: 100% !important; min-height: 58px !important; min-width: 0 !important; }
+  body.guest-preview-active .camera-stage .stage-footer .start-session-note { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guest-progress-track > span { transition: none !important; }
+}
+
+body.kiosk-active .kiosk-exit[hidden] { display: none !important; }
+
+body.guest-preview-active .kiosk-exit { display: none !important; }
+
+
+body.guest-preview-active .guest-preview-hud { align-items: flex-start; }
+body.guest-preview-active #guestPreviewInstruction { display: block; max-width: min(62vw, 680px); }
+body.guest-preview-active .guest-live-pill[data-state="searching"] i { background: #f7cb69; box-shadow: 0 0 0 4px rgba(247,203,105,.16); }
+body.guest-preview-active .guest-live-pill[data-state="capturing"] i { background: #ff8fc2; box-shadow: 0 0 0 4px rgba(255,143,194,.2); animation: guest-live-pulse 1s ease-in-out infinite; }
+body.guest-preview-active .guest-live-pill[data-state="ready"] i { background: #65e4a4; }
+@keyframes guest-live-pulse { 50% { transform: scale(1.22); opacity: .65; } }
+@media (max-width: 680px) {
+  .handsfree-settings-box { padding: 12px; }
+  .handsfree-settings-box .form-two { grid-template-columns: 1fr; }
+  body.guest-preview-active #guestPreviewInstruction { max-width: 65vw; }
+}
+
+/* Simple, device-neutral positioning guide for automatic face framing. */
+.guest-framing-guide { display: none; }
+body.guest-preview-active .guest-framing-guide { position: absolute; z-index: 15; inset: 18% 0 23%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; pointer-events: none; opacity: .82; transition: opacity .2s ease; }
+body.guest-preview-active .guest-face-oval { width: clamp(130px, 20vw, 240px); height: clamp(180px, 31vh, 330px); border: 2px solid rgba(255,255,255,.76); border-radius: 48% 48% 44% 44% / 40% 40% 48% 48%; box-shadow: 0 0 0 999px rgba(8,12,20,.04), 0 0 30px rgba(255,255,255,.08); }
+body.guest-preview-active .guest-framing-guide small { padding: 7px 11px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(12,17,27,.4); color: #fff; font-size: 9px; font-weight: 850; letter-spacing: .16em; }
+body.guest-preview-active .camera-stage.has-detected-face .guest-framing-guide { opacity: .28; }
+body.guest-preview-active .camera-stage.has-detected-face .guest-face-oval { border-color: #65e4a4; box-shadow: 0 0 0 999px rgba(8,12,20,.02), 0 0 0 5px rgba(101,228,164,.12); }
+body.guest-screen-locked .guest-preview-back { display: none !important; }
+@media (max-width: 680px) { body.guest-preview-active .guest-framing-guide { inset: 17% 0 30%; } body.guest-preview-active .guest-face-oval { width: 136px; height: 190px; } }
+
+/* Guest fallback is only shown if the private QR upload fails. */
+body.guest-preview-active .guest-download-fallback { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 9px 13px; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+body.guest-preview-active .guest-download-fallback[hidden] { display: none !important; }
+@media (max-width: 680px) { body.guest-preview-active .guest-download-fallback { padding: 7px 9px; font-size: 10px; } }

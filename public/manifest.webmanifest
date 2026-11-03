@@ -1,0 +1,19 @@
+{
+  "name": "SnapBloom Photo Booth",
+  "short_name": "SnapBloom",
+  "description": "Capture, customize, print, and share event photo strips.",
+  "start_url": "/booth",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#fff4f8",
+  "theme_color": "#ff4f91",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon",
+      "purpose": "any"
+    }
+  ]
+}

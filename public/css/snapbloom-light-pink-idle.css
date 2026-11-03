@@ -1,0 +1,253 @@
+/* SnapBloom — light pink, translucent camera idle state.
+   Append after photobooth-enterprise.css. Live camera rendering is untouched. */
+
+:root {
+  --snapbloom-idle-pink: #fff0f6;
+  --snapbloom-idle-pink-light: #fff8fb;
+  --snapbloom-idle-pink-edge: #f9d9e7;
+  --snapbloom-idle-ink: #59364b;
+  --snapbloom-idle-muted: #806176;
+}
+
+/* Keep a soft blush surface behind the placeholder instead of a dark navy field. */
+.editor-frame > .camera-stage {
+  background: var(--snapbloom-idle-pink) !important;
+}
+
+#cameraPlaceholder.stage-placeholder {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: flex;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 0 !important;
+  color: var(--snapbloom-idle-ink) !important;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255,255,255,.96) 0%, rgba(255,248,251,.82) 31%, rgba(255,240,246,.62) 64%, rgba(255,232,242,.74) 100%),
+    linear-gradient(135deg, #fff9fc 0%, #fff0f6 48%, #ffe7f1 100%) !important;
+}
+
+/* Smooth translucent light blooms: pearl white plus the active event accent. */
+#cameraPlaceholder.stage-placeholder::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -30% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: 46% !important;
+  background:
+    radial-gradient(ellipse at 20% 36%, color-mix(in srgb, var(--accent, #ff4f91) 17%, transparent) 0%, transparent 49%),
+    radial-gradient(ellipse at 77% 24%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.46) 20%, transparent 49%),
+    radial-gradient(ellipse at 70% 82%, rgba(255,205,225,.58) 0%, rgba(255,226,238,.24) 26%, transparent 52%),
+    radial-gradient(ellipse at 34% 76%, rgba(255,255,255,.76) 0%, rgba(255,255,255,.20) 28%, transparent 54%) !important;
+  background-size: 145% 145%, 155% 155%, 140% 140%, 135% 135% !important;
+  background-position: 0% 48%, 100% 0%, 100% 100%, 0% 100% !important;
+  filter: blur(32px) saturate(108%) !important;
+  opacity: .84 !important;
+  mix-blend-mode: normal !important;
+  will-change: transform, background-position, opacity;
+  animation: snapbloom-light-pink-drift 22s ease-in-out infinite alternate !important;
+}
+
+/* A restrained glass glare moves through the idle state without adding noise. */
+#cameraPlaceholder.stage-placeholder::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -8% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  background:
+    linear-gradient(116deg,
+      transparent 18%,
+      rgba(255,255,255,.05) 31%,
+      rgba(255,255,255,.68) 42%,
+      rgba(255,255,255,.34) 47%,
+      rgba(255,255,255,.06) 55%,
+      transparent 70%),
+    radial-gradient(ellipse at 82% 82%, color-mix(in srgb, var(--accent, #ff4f91) 11%, transparent) 0%, transparent 58%) !important;
+  background-size: 250% 100%, 150% 150% !important;
+  background-position: 140% 0, 100% 100% !important;
+  opacity: .48 !important;
+  mix-blend-mode: screen !important;
+  animation: snapbloom-light-pink-glare 15s ease-in-out infinite !important;
+}
+
+#cameraPlaceholder.stage-placeholder > div {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(390px, 88%) !important;
+  max-width: calc(100% - 32px) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+}
+
+#cameraPlaceholder .camera-emoji {
+  display: grid !important;
+  place-items: center !important;
+  width: 70px !important;
+  height: 70px !important;
+  margin: 0 auto 18px !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  border-radius: 22px !important;
+  color: var(--accent, #ff4f91) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.84), rgba(255,255,255,.42)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,215,231,.50),
+    0 12px 30px rgba(164,76,115,.10),
+    0 0 0 7px rgba(255,255,255,.30) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+  animation: snapbloom-idle-icon-float 5.8s ease-in-out infinite !important;
+}
+
+#cameraPlaceholder strong {
+  display: block;
+  color: var(--snapbloom-idle-ink) !important;
+  font-size: clamp(19px, 2vw, 25px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.45px !important;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(255,255,255,.65) !important;
+}
+
+#cameraPlaceholder small {
+  display: block;
+  max-width: 330px !important;
+  margin: 10px auto 0 !important;
+  color: var(--snapbloom-idle-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+  text-shadow: none !important;
+}
+
+/* While the placeholder is visible, remove the old dark overlays from its footer. */
+.camera-stage:has(#cameraPlaceholder:not([style*="display: none"])) .stage-dim {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+.camera-stage:has(#cameraPlaceholder:not([style*="display: none"])) .stage-footer {
+  /* Keep the live feed visible behind the idle controls; no opaque/frosted panel. */
+  border: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.camera-stage:has(#cameraPlaceholder:not([style*="display: none"])) .stage-kicker {
+  color: color-mix(in srgb, var(--accent, #ff4f91) 78%, #59364b) !important;
+}
+
+.camera-stage:has(#cameraPlaceholder:not([style*="display: none"])) .stage-footer strong {
+  color: #59364b !important;
+}
+
+.camera-stage:has(#cameraPlaceholder:not([style*="display: none"])) .stage-footer small {
+  color: #806176 !important;
+}
+
+/* Event-accent Start button, with a subtle glass highlight on hover. */
+#primaryStartButton.start-session-btn,
+.start-session-btn {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4f91) 66%, white) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent, #ff4f91) 83%, white),
+    var(--accent, #ff4f91) 56%,
+    color-mix(in srgb, var(--accent, #ff4f91) 84%, #7f234c)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    0 9px 24px color-mix(in srgb, var(--accent, #ff4f91) 22%, transparent) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+
+#primaryStartButton.start-session-btn::after,
+.start-session-btn::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -25%;
+  bottom: -25%;
+  left: -80%;
+  width: 42%;
+  pointer-events: none;
+  opacity: 0;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.58), transparent);
+  transition: left .65s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+
+#primaryStartButton.start-session-btn > *,
+.start-session-btn > * { position: relative; z-index: 2; }
+
+#primaryStartButton.start-session-btn:hover:not(:disabled),
+.start-session-btn:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.025) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.46),
+    0 13px 30px color-mix(in srgb, var(--accent, #ff4f91) 29%, transparent) !important;
+}
+
+#primaryStartButton.start-session-btn:hover:not(:disabled)::after,
+.start-session-btn:hover:not(:disabled)::after,
+#primaryStartButton.start-session-btn:focus-visible::after,
+.start-session-btn:focus-visible::after {
+  left: 145%;
+  opacity: .9;
+}
+
+#primaryStartButton.start-session-btn:active:not(:disabled),
+.start-session-btn:active:not(:disabled) { transform: scale(.985) !important; }
+
+@keyframes snapbloom-light-pink-drift {
+  0% { transform: translate3d(-2.5%, -1.2%, 0) rotate(-1.5deg) scale(.99); opacity: .66; }
+  38% { transform: translate3d(1.4%, 1.2%, 0) rotate(1deg) scale(1.035); opacity: .86; }
+  72% { transform: translate3d(2.1%, -1%, 0) rotate(1.8deg) scale(1.06); opacity: .76; }
+  100% { transform: translate3d(-1.2%, 1.8%, 0) rotate(-.8deg) scale(1.02); opacity: .88; }
+}
+
+@keyframes snapbloom-light-pink-glare {
+  0%, 100% { background-position: 145% 0, 100% 100%; opacity: .26; }
+  35% { background-position: 82% 0, 70% 75%; opacity: .48; }
+  58% { background-position: 20% 0, 35% 45%; opacity: .56; }
+  82% { background-position: -45% 0, 5% 10%; opacity: .30; }
+}
+
+@keyframes snapbloom-idle-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 600px) {
+  #cameraPlaceholder .camera-emoji { width: 56px !important; height: 56px !important; margin-bottom: 14px !important; border-radius: 18px !important; }
+  #cameraPlaceholder strong { font-size: 20px !important; }
+  #cameraPlaceholder small { font-size: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cameraPlaceholder.stage-placeholder::before,
+  #cameraPlaceholder.stage-placeholder::after,
+  #cameraPlaceholder .camera-emoji {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  #primaryStartButton.start-session-btn,
+  .start-session-btn,
+  #primaryStartButton.start-session-btn::after,
+  .start-session-btn::after { transition: none !important; }
+}

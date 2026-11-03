@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\PhotoBoothCapture;
+use App\Models\PhotoBoothEvent;
+use App\Models\PhotoBoothFrameTemplate;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class PhotoBoothController extends Controller
+{
+    public function home(): View
+    {
+        return view('landing');
+    }
+
+    public function booth(): View
+    {
+        $event = null;
+        $frameTemplates = PhotoBoothFrameTemplate::availableFor(null)->orderBy('name')->get();
+
+        return view('photobooth', compact('event', 'frameTemplates'));
+    }
+
+    public function event(string $slug)
+    {
+        $event = PhotoBoothEvent::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $frameTemplates = PhotoBoothFrameTemplate::availableFor($event)->orderBy('name')->get();
+
+        return view('photobooth', compact('event', 'frameTemplates'));
+    }
+
+    public function saveCapture(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'media' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif,mp4,webm', 'max:51200'],
+            'event_id' => ['nullable', 'integer', 'exists:photo_booth_events,id'],
+            'mode' => ['required', 'in:classic,gif,boomerang,glam,slowmo,upload'],
+            'metadata' => ['nullable', 'string', 'max:10000'],
+            'include_in_gallery' => ['nullable', 'boolean'],
+        ]);
+
+        $event = null;
+        if (! empty($validated['event_id'])) {
+            $event = PhotoBoothEvent::whereKey($validated['event_id'])->where('is_active', true)->firstOrFail();
+        }
+
+        $file = $validated['media'];
+        $mimeType = $file->getMimeType() ?: 'application/octet-stream';
+        $extension = match ($mimeType) {
+            'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif',
+            'video/mp4' => 'mp4', 'video/webm' => 'webm', default => 'bin',
+        };
+        $path = $file->storeAs('photo-booth/'.($event?->id ?? 'personal'), Str::uuid().'.'.$extension, 'local');
+
+        $metadata = [];
+        if (! empty($validated['metadata'])) {
+            $decoded = json_decode($validated['metadata'], true);
+            if (is_array($decoded)) {
+                // Store only a compact metadata payload, never trust it as HTML.
+                $metadata = array_slice($decoded, 0, 35, true);
+            }
+        }
+
+        $capture = PhotoBoothCapture::create([
+            'event_id' => $event?->id,
+            'token' => Str::random(48),
+            'mode' => $validated['mode'],
+            'media_path' => $path,
+            'original_name' => Str::limit(preg_replace('/[^A-Za-z0-9._ -]/', '', $file->getClientOriginalName()) ?: 'photobooth-media', 120, ''),
+            'mime_type' => $mimeType,
+            'size_bytes' => $file->getSize() ?: 0,
+            'metadata' => $metadata,
+            'show_in_gallery' => (bool) ($event?->gallery_enabled)
+                && (bool) ($validated['include_in_gallery'] ?? false),
+        ]);
+
+        return response()->json([
+            'message' => $capture->show_in_gallery
+                ? 'Saved successfully and added to the host gallery.'
+                : 'Saved privately. This capture was not added to the host gallery.',
+            'gallery_shared' => (bool) $capture->show_in_gallery,
+            'token' => $capture->token,
+            'share_url' => route('photobooth.share', ['token' => $capture->token]),
+            'media_url' => route('photobooth.media', ['token' => $capture->token]),
+        ], 201);
+    }
+
+    public function media(Request $request, string $token)
+    {
+        $capture = PhotoBoothCapture::where('token', $token)->firstOrFail();
+        $path = $this->resolveCaptureFile($capture);
+        abort_unless($path, 404, 'Media file not found. The saved capture may have been moved or removed.');
+
+        if ($request->boolean('download')) {
+            return response()->download($path, $capture->original_name, ['Cache-Control' => 'private, no-store']);
+        }
+
+        return response()->file($path, [
+            'Content-Type' => $capture->mime_type,
+            'Cache-Control' => 'private, max-age=60',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
+     * Resolve saved captures created before/after Laravel's private local-disk
+     * root changed from storage/app to storage/app/private. This keeps existing
+     * gallery records working during upgrades without making private files public.
+     */
+    private function resolveCaptureFile(PhotoBoothCapture $capture): ?string
+    {
+        $relativePath = str_replace('\\', '/', trim((string) $capture->media_path));
+
+        // Capture paths are generated by the app. Reject absolute paths and traversal.
+        if ($relativePath === ''
+            || str_starts_with($relativePath, '/')
+            || preg_match('#(^|/)\.\.?(/|$)#', $relativePath)) {
+            return null;
+        }
+
+        $candidates = [
+            Storage::disk('local')->path($relativePath),
+            storage_path('app/private/'.$relativePath),
+            storage_path('app/'.$relativePath), // legacy local-disk root
+        ];
+        $storageRoot = realpath(storage_path('app'));
+
+        foreach (array_unique($candidates) as $candidate) {
+            $realPath = realpath($candidate);
+            if ($realPath === false || ! is_file($realPath)) {
+                continue;
+            }
+
+            // Keep reads inside storage/app even if a filesystem entry is a symlink.
+            if ($storageRoot !== false
+                && str_starts_with($realPath, $storageRoot.DIRECTORY_SEPARATOR)) {
+                return $realPath;
+            }
+        }
+
+        return null;
+    }
+
+    public function share(string $token)
+    {
+        $capture = PhotoBoothCapture::with('event')->where('token', $token)->firstOrFail();
+
+        return view('photobooth.share', compact('capture'));
+    }
+
+    public function gallery(string $slug, Request $request)
+    {
+        $event = PhotoBoothEvent::where('slug', $slug)->firstOrFail();
+        abort_unless($event->gallery_enabled, 404);
+        if (! $this->canAccessGallery($request, $event)) {
+            return view('photobooth.gallery-lock', compact('event'));
+        }
+
+        $captures = $event->captures()->where('show_in_gallery', true)->latest()->limit(60)->get();
+
+        return view('photobooth.gallery', compact('event', 'captures'));
+    }
+
+    public function unlockGallery(string $slug, Request $request)
+    {
+        $request->validate(['pin' => ['required', 'string', 'max:100']]);
+        $event = PhotoBoothEvent::where('slug', $slug)->firstOrFail();
+        abort_unless($event->gallery_enabled, 404);
+        if (! $event->gallery_pin_hash || ! Hash::check((string) $request->input('pin'), $event->gallery_pin_hash)) {
+            return back()->withErrors(['pin' => 'The gallery PIN is incorrect.']);
+        }
+        $request->session()->put('gallery_unlocked_'.$event->id, true);
+
+        return redirect()->route('photobooth.gallery', $event->slug);
+    }
+
+    public function slideshow(string $slug, Request $request)
+    {
+        $event = PhotoBoothEvent::where('slug', $slug)->firstOrFail();
+        abort_unless($event->gallery_enabled, 404);
+        abort_unless($this->canAccessGallery($request, $event), 403, 'Unlock the host gallery first.');
+
+        return view('photobooth.slideshow', compact('event'));
+    }
+
+    /** Host Studio admins can open all enabled event galleries; guest access still needs the event PIN. */
+    private function canAccessGallery(Request $request, PhotoBoothEvent $event): bool
+    {
+        return (bool) $request->session()->get('photobooth_admin')
+            || (bool) $request->session()->get('gallery_unlocked_'.$event->id);
+    }
+
+    public function feed(string $slug, Request $request): JsonResponse
+    {
+        $event = PhotoBoothEvent::where('slug', $slug)->firstOrFail();
+        abort_unless($event->gallery_enabled && $this->canAccessGallery($request, $event), 403);
+        $captures = $event->captures()->where('show_in_gallery', true)->latest()->limit(60)->get();
+
+        return response()->json($captures->map(fn (PhotoBoothCapture $capture) => [
+            'token' => $capture->token,
+            'mode' => $capture->mode,
+            'mime_type' => $capture->mime_type,
+            'created_at' => $capture->created_at?->toIso8601String(),
+            'media_url' => route('photobooth.media', $capture->token),
+            'download_url' => route('photobooth.media', ['token' => $capture->token, 'download' => 1]),
+        ]));
+    }
+}

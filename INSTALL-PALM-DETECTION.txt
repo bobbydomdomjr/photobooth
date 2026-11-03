@@ -1,0 +1,24 @@
+SNAPBLOOM v5 — OPTIONAL PALM DETECTION
+
+UPDATE ONLY THESE THREE FILES IN YOUR EXISTING APP:
+  resources\views\photobooth.blade.php
+  public\css\photobooth-full.css
+  public\js\photobooth-full.js
+
+Then run in Laragon Terminal:
+  cd C:/laragon/www/photobooth
+  php artisan view:clear
+  php artisan optimize:clear
+
+Refresh http://127.0.0.1:8000 using Ctrl+F5. Enable camera, open Grid → Capture settings, tick “Enable palm detection”, and select an action.
+
+ACTION OPTIONS
+1. Start the whole photo session: keep your open palm facing the camera and hold it still for about one second. The selected mode starts.
+2. Take one shot at a time: supported in Classic and Glam modes. A recognized palm triggers one pose, then lower your hand before raising it again for the next pose. Each pose still uses the existing prepare prompt and countdown.
+
+TROUBLESHOOTING
+- Palm detection downloads MediaPipe Hands and its model from jsDelivr, so internet access is required.
+- Camera access requires localhost or HTTPS and browser permission.
+- Keep your hand fully inside the camera frame, palm facing the camera, fingers extended and separated, with reasonable lighting.
+- If detection fails, turn it off and on again, or use the regular capture button.
+- No migrations, route changes, APP_KEY changes, or .env edits are needed for this UI-only update.
